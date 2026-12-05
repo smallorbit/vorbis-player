@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures/auth-state';
 import spotifySnapshot from '../fixtures/data/spotify-snapshot.json' with { type: 'json' };
+import vercelConfig from '../../vercel.json' with { type: 'json' };
 import { requirePlaylist } from '../fixtures/require-snapshot';
 import { openPlaylist, openQueue } from '../fixtures/player';
 
@@ -12,6 +13,13 @@ declare global {
 }
 
 test.describe('Content Security Policy @responsive', () => {
+  test('production config enforces the policy rather than only reporting it', () => {
+    const headerKeys = vercelConfig.headers.flatMap((rule) => rule.headers.map((header) => header.key));
+
+    expect(headerKeys).toContain('Content-Security-Policy');
+    expect(headerKeys).not.toContain('Content-Security-Policy-Report-Only');
+  });
+
   test('preview serves the vercel.json policy, enforced', async ({ page }) => {
     const response = await page.goto('/');
     const policy = response?.headers()['content-security-policy'] ?? '';

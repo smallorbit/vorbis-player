@@ -109,8 +109,9 @@ e2e, and accessibility gates; these are the items it cannot judge.
    release PR, then on the staging URL:
    - log in to Spotify and play a track through the Web Playback SDK;
    - play a Dropbox track;
-   - watch the browser console for Content-Security-Policy violations
-     (`[Report Only]` while the policy is report-only).
+   - watch the browser console for `Refused to …` Content-Security-Policy
+     errors. The policy is enforced, so each one is a blocked request that
+     needs its origin added to `vercel.json` (and usually breaks a feature).
 3. **Manifest is current** (`vite.config.ts` → `VitePWA({ manifest })`):
    - `description` names every supported provider and nothing else;
    - no `orientation` lock;
