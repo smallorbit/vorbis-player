@@ -2,7 +2,7 @@
 
 **Initiative label:** [`project:vorbis-player-architecture-v2`](https://github.com/smallorbit/vorbis-player/labels/project%3Avorbis-player-architecture-v2) (RFC 0001)  
 **Working mode:** **one workstream (epic) at a time**; within an epic, **one child issue at a time**.  
-**Updated:** 2026-10-04 (WS6 closed — 7/7; next epic not yet chosen)
+**Updated:** 2026-12-05 (WS5 done — 5/5, merging via #1810; next epic: WS4)
 
 Source of truth for issue text is GitHub. Epic bodies cite `docs/rfcs/0001-s-tier-codebase.md`, which is **not yet on `main`** — landing that RFC is part of **[WS11](https://github.com/smallorbit/vorbis-player/issues/1757)**.
 
@@ -18,7 +18,8 @@ Source of truth for issue text is GitHub. Epic bodies cite `docs/rfcs/0001-s-tie
 | WS10 | [#1729](https://github.com/smallorbit/vorbis-player/issues/1729) Close the toolchain blind spots | **Done** (8/8) |
 | WS7 | [#1738](https://github.com/smallorbit/vorbis-player/issues/1738) Component & styling coherence | **Done** (4/4) |
 | WS6 | [#1721](https://github.com/smallorbit/vorbis-player/issues/1721) Accessibility as a first-class dimension | **Done** (7/7) |
-| WS4–WS5, WS8–WS9, WS11–WS12 | Reliability → DevBug | Open (one epic at a time) |
+| WS5 | [#1715](https://github.com/smallorbit/vorbis-player/issues/1715) Security & the web platform | **Done** (5/5) |
+| WS4, WS8–WS9, WS11–WS12 | Reliability → DevBug | Open (one epic at a time) |
 
 Pre-initiative foundations already on `main`: async-race harness, honest e2e, full CI gate (coverage + knip + audit ≥ high).
 
@@ -26,9 +27,25 @@ Pre-initiative foundations already on `main`: async-race harness, honest e2e, fu
 
 ## Do this next
 
-### Immediate: pick the next epic
+### Immediate: WS4 — reliability
 
-WS6 is closed. Choose the next epic from the open set (WS4–WS5, WS8–WS9, WS11–WS12) and record it here. [#1798](https://github.com/smallorbit/vorbis-player/issues/1798) (ResumeHero panel color literals, leftover from #1742) is no longer blocked behind WS6.
+Next epic: **[#1708](https://github.com/smallorbit/vorbis-player/issues/1708)** (WS4, reliability). Start with **[#1709](https://github.com/smallorbit/vorbis-player/issues/1709)** (error boundary): small and high-impact. Also open, not blocking: [#1798](https://github.com/smallorbit/vorbis-player/issues/1798) (ResumeHero panel color literals, leftover from #1742) and [#1817](https://github.com/smallorbit/vorbis-player/issues/1817) (playback handoff edge cases after #1816).
+
+### WS5 closed (reference)
+
+**[#1715](https://github.com/smallorbit/vorbis-player/issues/1715)** — security & the web platform. Ran as an epic branch (`feature/ws5-security-platform`, PR [#1810](https://github.com/smallorbit/vorbis-player/pull/1810)) staged as a whole before reaching `main`; sub-PRs said "Part of", and #1810 closes the children.
+
+| # | Issue | State | Notes |
+|---|--------|--------|--------|
+| 1718 | Extract PkceOAuthClient; Spotify CSRF state check | **Closed** | PR [#1808](https://github.com/smallorbit/vorbis-player/pull/1808) — F16; `services/oauth/pkceOAuthClient`; a missing pending login restarts sign-in, concurrent exchanges of one code are deduped (StrictMode) |
+| 1717 | CSP + HSTS | **Closed** | PRs [#1809](https://github.com/smallorbit/vorbis-player/pull/1809) (report-only) and [#1820](https://github.com/smallorbit/vorbis-player/pull/1820) (enforced) — F18; `vite preview` serves `vercel.json` headers, so e2e runs under the real policy; `connect-src` must cover every cross-origin host the service worker fetches |
+| 1716 | Replace sw.js with vite-plugin-pwa/Workbox | **Closed** | PR [#1811](https://github.com/smallorbit/vorbis-player/pull/1811) — F7; CORS-only art runtime cache, no API caching, runtime caches purged on logout; `stores/connectivityStore` owns the one online/offline listener |
+| 1720 | True up the manifest; release checklist | **Closed** | PR [#1812](https://github.com/smallorbit/vorbis-player/pull/1812) — F62; manifest lives in the plugin config; `npm run pwa-icons`; checklist in `docs/deploy.md` |
+| 1719 | Media Session | **Closed** | PR [#1813](https://github.com/smallorbit/vorbis-player/pull/1813) — F8; `hooks/useMediaSession` |
+
+**WS5 exit criteria** (epic): OAuth state checked on both providers; CSP enforced after a manual staging check of real Spotify SDK/DRM and Dropbox playback; no authenticated API responses in Cache Storage; manifest under the release checklist; Media Session wired. All met.
+
+Follow-ups: CSP violation reporting (no `report-uri`/`report-to` yet), tracked separately.
 
 ### WS6 closed (reference)
 
@@ -37,7 +54,7 @@ WS6 is closed. Choose the next epic from the open set (WS4–WS5, WS8–WS9, WS1
 | # | Issue | State | Notes |
 |---|--------|--------|--------|
 | 1722 | Fix LibraryCard keyboard activation | **Closed** | PR [#1799](https://github.com/smallorbit/vorbis-player/pull/1799) |
-| 1723 | Honor prefers-reduced-motion at the visualizer choke point | **Closed** | PR [#1800](https://github.com/smallorbit/vorbis-player/pull/1800) — F10; `audit-ci.jsonc` braces allowlist |
+| 1723 | Honor prefers-reduced-motion at the visualizer choke point | **Closed** | PR [#1800](https://github.com/smallorbit/vorbis-player/pull/1800) — F10; its lockfile also pinned `braces` to a git fork, reverted in #1819 |
 | 1724 | Make the queue fully keyboard-operable | **Closed** | PR [#1802](https://github.com/smallorbit/vorbis-player/pull/1802) — F9; row structure reworked in #1728 (track body is the button, grip is the keyboard drag handle) |
 | 1725 | Give drawers dialog semantics and focus management | **Closed** | PR [#1805](https://github.com/smallorbit/vorbis-player/pull/1805) — F55; `hooks/useModalOverlay` (dialog role, focus in/trap/restore, `inert` when closed) |
 | 1726 | Stop global shortcuts hijacking keys from focused controls | **Closed** | PR [#1804](https://github.com/smallorbit/vorbis-player/pull/1804) — F56; Space yields to activatable controls, arrows only to arrow-navigated widgets (incl. sortable handles); see `docs/keyboard.md` |
