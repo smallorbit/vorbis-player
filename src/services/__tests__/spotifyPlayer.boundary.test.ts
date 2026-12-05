@@ -73,7 +73,7 @@ async function freshPlayerService() {
   vi.mocked(playerHarness.player.getCurrentState).mockResolvedValue(null);
 
   window.Spotify = {
-    Player: vi.fn(() => playerHarness.player) as unknown as typeof window.Spotify.Player,
+    Player: vi.fn(function () { return playerHarness.player; }) as unknown as typeof window.Spotify.Player,
   };
 
   const mod = await import('@/services/spotifyPlayer');

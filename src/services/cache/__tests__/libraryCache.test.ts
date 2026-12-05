@@ -411,8 +411,7 @@ describe('libraryCache', () => {
   describe('fallback mode', () => {
     it('should use in-memory fallback when IndexedDB is unavailable', async () => {
       // Temporarily break indexedDB
-      const originalOpen = indexedDB.open;
-      vi.spyOn(indexedDB, 'open').mockImplementation(() => {
+      const openSpy = vi.spyOn(indexedDB, 'open').mockImplementation(() => {
         throw new Error('IndexedDB blocked');
       });
 
@@ -426,13 +425,12 @@ describe('libraryCache', () => {
       expect(result).toHaveLength(1);
 
       // Restore
-      vi.mocked(indexedDB.open).mockImplementation(originalOpen);
+      openSpy.mockRestore();
     });
 
     it('should round-trip every store via the in-memory fallback', async () => {
       // #given — IndexedDB is unavailable, so initCache routes everything to memory
-      const originalOpen = indexedDB.open;
-      vi.spyOn(indexedDB, 'open').mockImplementation(() => {
+      const openSpy = vi.spyOn(indexedDB, 'open').mockImplementation(() => {
         throw new Error('IndexedDB blocked');
       });
       closeCache();
@@ -460,13 +458,12 @@ describe('libraryCache', () => {
       expect(await getAllAlbums()).toEqual([]);
       expect(await getTrackList(playlistRef('p1'))).toBeUndefined();
 
-      vi.mocked(indexedDB.open).mockImplementation(originalOpen);
+      openSpy.mockRestore();
     });
 
     it('should clear every fallback map when clearAll runs in fallback mode', async () => {
       // #given
-      const originalOpen = indexedDB.open;
-      vi.spyOn(indexedDB, 'open').mockImplementation(() => {
+      const openSpy = vi.spyOn(indexedDB, 'open').mockImplementation(() => {
         throw new Error('IndexedDB blocked');
       });
       closeCache();
@@ -485,7 +482,7 @@ describe('libraryCache', () => {
       expect(await getTrackList(playlistRef('p1'))).toBeUndefined();
       expect(await getMeta('playlists')).toBeUndefined();
 
-      vi.mocked(indexedDB.open).mockImplementation(originalOpen);
+      openSpy.mockRestore();
     });
   });
 

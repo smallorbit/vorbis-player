@@ -35,6 +35,12 @@ vi.mock('@/hooks/useAutoAdvance', () => ({
   useAutoAdvance: vi.fn(),
 }));
 
+// Playback starts here, and the real prefetch fires a dynamic import of the
+// queue bundles that can outlive the test environment.
+vi.mock('@/hooks/useQueueBundlePrefetch', () => ({
+  useQueueBundlePrefetch: vi.fn(),
+}));
+
 vi.mock('@/hooks/useAccentColor', () => ({
   useAccentColor: vi.fn(),
 }));
