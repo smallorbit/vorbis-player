@@ -9,6 +9,7 @@ import { providerRegistry } from '@/providers/registry';
 import { makeProviderDescriptor, makeTrack as makeTrackFixture } from '@/test/fixtures';
 import type { CollectionSelection, MediaTrack, ProviderId } from '@/types/domain';
 import type { CatalogProvider, ProviderDescriptor } from '@/types/providers';
+import type { LoadCollectionResult } from '@/types/domain';
 
 vi.mock('sonner', () => ({
   toast: vi.fn(),
@@ -53,9 +54,9 @@ const t = (...ids: string[]): MediaTrack[] => ids.map(makeTrack);
 const idsOf = (tracks: MediaTrack[]): string[] => tracks.map((track) => track.id);
 
 describe('useQueueManagement', () => {
-  let mockLoadCollection: ReturnType<typeof vi.fn>;
-  let mockHandleBackToLibrary: ReturnType<typeof vi.fn>;
-  let mockGetDescriptor: ReturnType<typeof vi.fn>;
+  let mockLoadCollection: Mock<(selection: CollectionSelection) => Promise<LoadCollectionResult>>;
+  let mockHandleBackToLibrary: Mock<() => void>;
+  let mockGetDescriptor: Mock<(providerId: ProviderId) => ProviderDescriptor | undefined>;
   let mockActiveDescriptor: ProviderDescriptor;
 
   /** Descriptor for `providerId` whose catalog resolves `listTracks` with the given mock. */
@@ -91,12 +92,12 @@ describe('useQueueManagement', () => {
   beforeEach(() => {
     // Queue state lives in the module-level queueStore; src/test/setup.ts resets
     // it before every test, and each test seeds it via queueStore.replaceQueue.
-    mockLoadCollection = vi.fn();
-    mockHandleBackToLibrary = vi.fn();
+    mockLoadCollection = vi.fn<(selection: CollectionSelection) => Promise<LoadCollectionResult>>();
+    mockHandleBackToLibrary = vi.fn<() => void>();
     mockActiveDescriptor = makeProviderDescriptor();
     // Selections always carry an explicit provider now, so resolve the active
     // descriptor by id unless the test overrides the implementation.
-    mockGetDescriptor = vi.fn((providerId: ProviderId) =>
+    mockGetDescriptor = vi.fn<(providerId: ProviderId) => ProviderDescriptor | undefined>((providerId: ProviderId) =>
       providerId === mockActiveDescriptor.id ? mockActiveDescriptor : undefined
     );
     // Default: no driving provider (src/test/setup.ts resets playbackStore, so

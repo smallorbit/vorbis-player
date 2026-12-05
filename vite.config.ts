@@ -118,8 +118,8 @@ export default defineConfig({
       reporter: ['text-summary', 'json-summary', 'html'],
       reportsDirectory: './coverage',
       reportOnFailure: true,
-      // Count every production file, not just those imported by a test.
-      all: true,
+      // Count every production file, not just those imported by a test
+      // (vitest 4 does this for everything matched by `include`).
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/test/**',

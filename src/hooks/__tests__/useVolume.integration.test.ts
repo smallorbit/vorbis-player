@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import type { Mock } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
 // Keep the real Spotify provider import (pulled in by ProviderContext) inert.
@@ -48,7 +49,7 @@ import { makeProviderDescriptor } from '@/test/fixtures';
 import { STORAGE_KEYS } from '@/constants/storage';
 import type { ProviderId } from '@/types/domain';
 
-function makePlayback(providerId: ProviderId, setVolume: ReturnType<typeof vi.fn>) {
+function makePlayback(providerId: ProviderId, setVolume: Mock<(volume0to1: number) => Promise<void>>) {
   return {
     providerId,
     initialize: vi.fn().mockResolvedValue(undefined),
@@ -77,14 +78,14 @@ function authenticatedAuth(providerId: ProviderId) {
 }
 
 describe('useVolume (integration — real registry + ProviderProvider)', () => {
-  let spotifySetVolume: ReturnType<typeof vi.fn>;
-  let dropboxSetVolume: ReturnType<typeof vi.fn>;
+  let spotifySetVolume: Mock<(volume0to1: number) => Promise<void>>;
+  let dropboxSetVolume: Mock<(volume0to1: number) => Promise<void>>;
 
   beforeEach(() => {
     vi.clearAllMocks();
 
-    spotifySetVolume = vi.fn().mockResolvedValue(undefined);
-    dropboxSetVolume = vi.fn().mockResolvedValue(undefined);
+    spotifySetVolume = vi.fn<(volume0to1: number) => Promise<void>>().mockResolvedValue(undefined);
+    dropboxSetVolume = vi.fn<(volume0to1: number) => Promise<void>>().mockResolvedValue(undefined);
 
     // Register spy-backed descriptors into the REAL registry. Re-registering
     // 'spotify' overwrites the inert real descriptor pulled in at import. The
