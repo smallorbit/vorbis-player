@@ -57,9 +57,7 @@ interface VercelHeaderRule {
 /**
  * Serves the production response headers from vercel.json on `vite preview`,
  * so the Playwright run (which tests the preview build) executes under the
- * real CSP. Report-only is promoted to enforcing here: a violation in e2e
- * should break the run, not scroll past in a console. HSTS is dropped because
- * preview is plain http.
+ * real, enforced CSP. HSTS is dropped because preview is plain http.
  */
 function productionHeadersForPreview(): Record<string, string> {
   const { headers } = require('./vercel.json') as { headers: VercelHeaderRule[] }
@@ -67,8 +65,7 @@ function productionHeadersForPreview(): Record<string, string> {
   const previewHeaders: Record<string, string> = {}
   for (const { key, value } of siteWide) {
     if (key === 'Strict-Transport-Security') continue
-    const previewKey = key === 'Content-Security-Policy-Report-Only' ? 'Content-Security-Policy' : key
-    previewHeaders[previewKey] = value
+    previewHeaders[key] = value
   }
   return previewHeaders
 }
