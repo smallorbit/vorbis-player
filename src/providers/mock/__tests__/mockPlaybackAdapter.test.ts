@@ -31,7 +31,7 @@ const mockAudio = {
   removeEventListener: vi.fn(),
 };
 
-vi.stubGlobal('Audio', vi.fn(() => mockAudio));
+vi.stubGlobal('Audio', vi.fn(function () { return mockAudio; }));
 
 describe('MockPlaybackAdapter', () => {
   let adapter: MockPlaybackAdapter;

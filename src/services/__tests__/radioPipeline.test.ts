@@ -1,20 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { Mock } from 'vitest';
 import type { MediaTrack } from '@/types/domain';
 import type { CatalogProvider } from '@/types/providers';
-import type { RadioResult } from '@/types/radio';
 import { runRadioPipeline } from '@/services/radioPipeline';
-import { makeTrack, makeProviderDescriptor } from '@/test/fixtures';
-import { defined } from '@/test/defined';
+import { makeTrack, makeProviderDescriptor, makeRadioResult } from '@/test/fixtures';
+import type { RadioProgress } from '@/types/radio';
 
-function makeRadioResult(overrides?: Partial<RadioResult>): RadioResult {
-  return {
-    queue: [],
-    seedDescription: 'Similar to Test Artist - Test Track',
-    matchStats: { lastfmCandidates: 0, matched: 0, byMbid: 0, byName: 0 },
-    unmatchedSuggestions: [],
-    ...overrides,
-  };
-}
 
 function makeCatalogProvider(tracks: MediaTrack[], likedTracks?: MediaTrack[]): CatalogProvider {
   return {
@@ -28,10 +19,10 @@ function makeCatalogProvider(tracks: MediaTrack[], likedTracks?: MediaTrack[]): 
 }
 
 describe('runRadioPipeline', () => {
-  let onProgress: ReturnType<typeof vi.fn>;
+  let onProgress: Mock<(progress: RadioProgress | null) => void>;
 
   beforeEach(() => {
-    onProgress = vi.fn();
+    onProgress = vi.fn<(progress: RadioProgress | null) => void>();
   });
 
   describe('early returns', () => {
@@ -366,7 +357,7 @@ describe('runRadioPipeline', () => {
       });
 
       // #then
-      const phases = onProgress.mock.calls.map((call) => defined(call[0]).phase);
+      const phases = onProgress.mock.calls.map((call) => call[0]?.phase);
       expect(phases).toEqual(['fetching-catalog', 'generating', 'resolving', 'done']);
     });
 
@@ -392,7 +383,7 @@ describe('runRadioPipeline', () => {
       });
 
       // #then
-      const phases = onProgress.mock.calls.map((call) => defined(call[0]).phase);
+      const phases = onProgress.mock.calls.map((call) => call[0]?.phase);
       expect(phases).not.toContain('resolving');
       expect(phases).toContain('done');
     });

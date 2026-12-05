@@ -115,7 +115,7 @@ describe('DropboxPlaybackAdapter', () => {
       }),
     };
 
-    vi.spyOn(window, 'Audio').mockImplementation(() => mockAudio as unknown as HTMLAudioElement);
+    vi.spyOn(window, 'Audio').mockImplementation(function () { return mockAudio as unknown as HTMLAudioElement; });
 
     // Stub fetch so background metadata enrichment doesn't throw in tests
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404 }));
