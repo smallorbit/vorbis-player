@@ -12,14 +12,19 @@ declare global {
   }
 }
 
-test.describe('Content Security Policy @responsive', () => {
-  test('production config enforces the policy rather than only reporting it', () => {
-    const headerKeys = vercelConfig.headers.flatMap((rule) => rule.headers.map((header) => header.key));
+test.describe('Content Security Policy config', () => {
+  test('the site-wide rule enforces the policy rather than only reporting it', () => {
+    // Same rule vite preview serves (vite.config.ts): a CSP on a narrower
+    // source would leave HTML pages without a policy.
+    const siteWide = vercelConfig.headers.find((rule) => rule.source === '/(.*)');
+    const headerKeys = siteWide?.headers.map((header) => header.key) ?? [];
 
     expect(headerKeys).toContain('Content-Security-Policy');
     expect(headerKeys).not.toContain('Content-Security-Policy-Report-Only');
   });
+});
 
+test.describe('Content Security Policy @responsive', () => {
   test('preview serves the vercel.json policy, enforced', async ({ page }) => {
     const response = await page.goto('/');
     const policy = response?.headers()['content-security-policy'] ?? '';
