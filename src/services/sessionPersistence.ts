@@ -182,3 +182,21 @@ export function isSessionStale(
 export function clearSession(): void {
   removeLocalStorageKey(STORAGE_KEYS.LAST_SESSION);
 }
+
+/** True when the saved session references `provider` content in its selection or queue. */
+export function sessionContainsProvider(session: SessionSnapshot, provider: ProviderId): boolean {
+  const { selection } = session;
+  if (selection.type === 'collection' && selection.ref.provider === provider) return true;
+  if (selection.type === 'liked' && selection.provider === provider) return true;
+  return session.queueTracks?.some((track) => track.provider === provider) ?? false;
+}
+
+/**
+ * Drop the saved session when it holds any of `provider`'s content. Used by the
+ * logout purge (#1827): a mixed queue can't be trimmed without breaking its
+ * indices, so the whole session goes.
+ */
+export function clearSessionIfContainsProvider(provider: ProviderId): void {
+  const session = loadSession();
+  if (session && sessionContainsProvider(session, provider)) clearSession();
+}

@@ -148,6 +148,17 @@ export async function putMeta(
   return meta.put(key, { ...value, key });
 }
 
+/**
+ * Keys the library sync engine writes to the `meta` store. The engine only
+ * syncs Spotify, so these records (counts, playlist revisions) are Spotify
+ * account data and are removed on Spotify logout (#1827).
+ */
+export const SPOTIFY_SYNC_META_KEYS = ['playlists', 'albums', 'likedSongs'] as const;
+
+export async function removeMeta(key: string): Promise<void> {
+  return meta.remove(key);
+}
+
 // =============================================================================
 // Clear
 // =============================================================================
@@ -156,8 +167,8 @@ export async function putMeta(
  * Remove one provider's records from every store, leaving other providers'
  * data intact. Used on provider logout — disconnecting Spotify must not strip
  * Dropbox collections and track lists out of CmdK search (and vice versa).
- * The `meta` store is engine bookkeeping and self-corrects on the next cold
- * start, so it is left alone.
+ * The `meta` store is not touched here; Spotify's sync bookkeeping in it is
+ * removed separately by `purgeSpotifyPersistedData` (#1827).
  */
 export async function clearProviderData(provider: ProviderId): Promise<void> {
   const [allPlaylists, allAlbums, allTrackLists] = await Promise.all([
