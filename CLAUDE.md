@@ -8,6 +8,20 @@ This file provides guidance to Claude Code (claude.ai/code) and other AI assista
 
 Key capabilities: multi-provider auth/catalog/playback adapters, unified liked songs, cross-provider playback handoff, Last.fm-powered radio queue generation, background visualizers, album art flip menu, bottom bar, swipe gestures (queue drawer / full-screen library), keyboard shortcuts, IndexedDB caching, responsive layout.
 
+## Spotify data and AI tools
+
+Spotify's Developer Terms (section IV.4, in effect from 2027-01-07) forbid putting
+Spotify Content into AI tools. In any AI session on this repo:
+
+- Never paste, fetch, read or log real Spotify API responses, catalog data (track,
+  album, artist or playlist names), cover art, or a user's library into the session.
+  Work from the TypeScript types and ask the user to describe a response's shape.
+- Use synthetic data in tests and examples. `playwright/fixtures/data/spotify-snapshot.json`
+  holds MusicBrainz metadata, Cover Art Archive images and made-up ids; keep it that way.
+- Don't run `npm run snapshot:spotify` from an AI session: it captures a real library.
+- When checking live Spotify behaviour, have scripts print only status codes, counts
+  and opaque ids, never names or response bodies.
+
 ## Architecture docs
 
 Deep-dive references — load on demand:
