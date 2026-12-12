@@ -16,6 +16,8 @@ import {
   getAllPlaylists,
   getAllAlbums,
   getTrackList,
+  putMeta,
+  getMeta,
 } from '../libraryCache';
 import { writeLikedCountSnapshot, readLikedCountSnapshots } from '../likedCountSnapshot';
 import {
@@ -132,6 +134,70 @@ describe('purgeProviderPersistedData', () => {
       expect(getLikedSongsCountCache()).toBeNull();
       expect((await getAllPlaylists()).map((c) => c.id)).toEqual(['db-pl']);
       expect(await getTrackList({ provider: 'spotify', kind: 'liked' })).toBeUndefined();
+    });
+
+    it('removes Spotify entries from recently played and keeps Dropbox ones', async () => {
+      // #given
+      writeLocalStorageJson(STORAGE_KEYS.RECENTLY_PLAYED, [
+        { ref: { provider: 'spotify', kind: 'playlist', id: 'sp1' }, name: 'Spotify list' },
+        { ref: { provider: 'dropbox', kind: 'folder', id: '/music' }, name: 'Music' },
+      ]);
+
+      // #when
+      await purgeProviderPersistedData('spotify');
+
+      // #then
+      const kept = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECENTLY_PLAYED) ?? '[]') as Array<{
+        ref: { provider: string };
+      }>;
+      expect(kept.map((e) => e.ref.provider)).toEqual(['dropbox']);
+    });
+
+    it('clears a saved session that holds Spotify tracks', async () => {
+      // #given
+      writeLocalStorageJson(STORAGE_KEYS.LAST_SESSION, {
+        selection: { type: 'collection', ref: { provider: 'dropbox', kind: 'folder', id: '/music' } },
+        collectionName: 'Music',
+        trackIndex: 0,
+        queueTracks: [makeTrack('d1', 'dropbox'), makeTrack('s1', 'spotify')],
+        savedAt: Date.now(),
+      });
+
+      // #when
+      await purgeProviderPersistedData('spotify');
+
+      // #then
+      expect(localStorage.getItem(STORAGE_KEYS.LAST_SESSION)).toBeNull();
+    });
+
+    it('keeps a saved session with only Dropbox content', async () => {
+      // #given
+      writeLocalStorageJson(STORAGE_KEYS.LAST_SESSION, {
+        selection: { type: 'collection', ref: { provider: 'dropbox', kind: 'folder', id: '/music' } },
+        collectionName: 'Music',
+        trackIndex: 0,
+        queueTracks: [makeTrack('d1', 'dropbox')],
+        savedAt: Date.now(),
+      });
+
+      // #when
+      await purgeProviderPersistedData('spotify');
+
+      // #then
+      expect(localStorage.getItem(STORAGE_KEYS.LAST_SESSION)).not.toBeNull();
+    });
+
+    it('removes the Spotify sync bookkeeping from the meta store', async () => {
+      // #given
+      await putMeta('playlists', { lastValidated: Date.now(), totalCount: 3, revisions: { sp1: 'rev' } });
+      await putMeta('likedSongs', { lastValidated: Date.now(), totalCount: 12 });
+
+      // #when
+      await purgeProviderPersistedData('spotify');
+
+      // #then
+      expect(await getMeta('playlists')).toBeUndefined();
+      expect(await getMeta('likedSongs')).toBeUndefined();
     });
 
     it('also clears leftover unprefixed Spotify auth keys', async () => {
