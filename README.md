@@ -154,7 +154,8 @@ playlists/albums get captured before generating the snapshot.
 > [MusicBrainz](https://musicbrainz.org), and cover images from the
 > [Cover Art Archive](https://coverartarchive.org). Each image's MusicBrainz
 > source is listed in `playwright/fixtures/data/cover-art-sources.json`, and
-> each track carries its `musicbrainzRecordingId`. `npm run snapshot:spotify`
+> each track carries its `musicbrainzRecordingId`. Track and album ids are
+> made up (`track001`, `album01`). `npm run snapshot:spotify`
 > downloads Spotify's metadata and artwork again, so don't commit its output:
 > Spotify's Developer Terms don't allow keeping copies (#1823).
 
