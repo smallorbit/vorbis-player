@@ -1,7 +1,7 @@
 import type { CollectionRef, MediaCollection, MediaTrack } from '@/types/domain';
 import type { SpotifyAlbum, SpotifyImage, SpotifyTrackItem, PaginatedResponse } from './types';
 import { getLargestImage } from './types';
-import { spotifyApiRequest, fetchAllPaginated } from './api';
+import { spotifyApiRequest, fetchAllPaginated, libraryContainsUrl, libraryItemsUrl } from './api';
 import { spotifyAuth } from './auth';
 import { albumSavedCache, trackListCache, TRACK_LIST_CACHE_TTL, TRACK_LIST_PERSIST_TTL, TRACK_SAVED_CACHE_TTL } from './cache';
 import { formatArtists, transformTrackItem } from './tracks';
@@ -117,7 +117,7 @@ export async function checkAlbumSaved(albumId: string): Promise<boolean> {
 
   const token = await spotifyAuth.ensureValidToken();
   const data = await spotifyApiRequest<boolean[]>(
-    `https://api.spotify.com/v1/me/albums/contains?ids=${albumId}`,
+    libraryContainsUrl([`spotify:album:${albumId}`]),
     token
   );
   const result = data[0] ?? false;
@@ -128,11 +128,7 @@ export async function checkAlbumSaved(albumId: string): Promise<boolean> {
 async function modifyAlbumSaved(albumId: string, save: boolean): Promise<void> {
   const token = await spotifyAuth.ensureValidToken();
   const method = save ? 'PUT' : 'DELETE';
-  await spotifyApiRequest<void>('https://api.spotify.com/v1/me/albums', token, {
-    method,
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ids: [albumId] }),
-  });
+  await spotifyApiRequest<void>(libraryItemsUrl([`spotify:album:${albumId}`]), token, { method });
 
   albumSavedCache.set(albumId, { value: save, timestamp: Date.now() });
 }

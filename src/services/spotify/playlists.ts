@@ -31,7 +31,9 @@ function transformPlaylist(playlist: PlaylistInfo): MediaCollection {
     provider: 'spotify',
     kind: 'playlist',
     name: playlist.name,
-    trackCount: playlist.tracks?.total ?? 0,
+    // Spotify renamed the playlist's `tracks` field to `items` (February 2026);
+    // apps created before then may still get `tracks`.
+    trackCount: playlist.items?.total ?? playlist.tracks?.total ?? 0,
     // Spotify playlist API doesn't return genre information
     genres: [],
     ...(playlist.owner?.display_name && { ownerName: playlist.owner.display_name }),
@@ -129,18 +131,21 @@ export async function getPlaylistTracks(playlistId: string): Promise<MediaTrack[
   const token = await spotifyAuth.ensureValidToken();
 
   interface PlaylistTrackItem {
-    track: SpotifyTrackItem | null;
+    /** Current field; `track` is the deprecated name for the same object. */
+    item?: SpotifyTrackItem | null;
+    track?: SpotifyTrackItem | null;
   }
 
-  function transformPlaylistTrack(item: PlaylistTrackItem): MediaTrack | null {
-    if (!item.track) {
+  function transformPlaylistTrack(entry: PlaylistTrackItem): MediaTrack | null {
+    const track = entry.item ?? entry.track;
+    if (!track) {
       return null;
     }
-    return transformTrackItem(item.track);
+    return transformTrackItem(track);
   }
 
   const tracks = await fetchAllPaginated<PlaylistTrackItem, MediaTrack>(
-    `https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=50`,
+    `https://api.spotify.com/v1/playlists/${playlistId}/items?limit=50`,
     token,
     transformPlaylistTrack
   );

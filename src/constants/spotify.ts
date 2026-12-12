@@ -10,6 +10,8 @@ export const SPOTIFY_TRANSFER_RETRY_COUNT = 2;
 
 // Rate limiting
 export const SPOTIFY_RATE_LIMIT_WAIT_S = 5;
+/** Pause after a QUOTA_EXCEEDED 429 that carries no Retry-After header. */
+export const SPOTIFY_QUOTA_WAIT_S = 60 * 60;
 
 // SDK loading
 export const SPOTIFY_SDK_LOAD_TIMEOUT_MS = 10000;
