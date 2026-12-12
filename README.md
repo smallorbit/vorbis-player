@@ -149,11 +149,14 @@ playlists/albums get captured before generating the snapshot.
    `public/playwright-fixtures/art/` and commit. The PR review is the human gate
    for any PII that slips past the automatic scrubber.
 
-> **Cover art:** the committed cover images come from the
-> [Cover Art Archive](https://coverartarchive.org), not Spotify. Each image's
-> MusicBrainz source is listed in `playwright/fixtures/data/cover-art-sources.json`.
-> `npm run snapshot:spotify` downloads Spotify's artwork again, so don't commit
-> those images: Spotify's Developer Terms don't allow keeping copies (#1823).
+> **Spotify fixtures:** the committed Spotify snapshot doesn't use Spotify's
+> catalog. Album, track and artist names, lengths and ISRCs come from
+> [MusicBrainz](https://musicbrainz.org), and cover images from the
+> [Cover Art Archive](https://coverartarchive.org). Each image's MusicBrainz
+> source is listed in `playwright/fixtures/data/cover-art-sources.json`, and
+> each track carries its `musicbrainzRecordingId`. `npm run snapshot:spotify`
+> downloads Spotify's metadata and artwork again, so don't commit its output:
+> Spotify's Developer Terms don't allow keeping copies (#1823).
 
 Re-curate any time your library changes substantially. Re-running with the same
 `scripts/snapshot/seed.json` produces deterministic diffs (only changed content

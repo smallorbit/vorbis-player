@@ -70,7 +70,7 @@
         "width": 300
       },
       "name": "In Rainbows",
-      "releaseDate": "2007-12-28",
+      "releaseDate": "2026-08-28",
       "trackCount": 10,
       "trackIds": [
         "4oXg7xT4ksBxHTx8PcmSXw",
@@ -98,7 +98,7 @@
         "width": 300
       },
       "name": "Lonerism",
-      "releaseDate": "2012-01-01",
+      "releaseDate": "2012-10-05",
       "trackCount": 12,
       "trackIds": [
         "2Gl1Qdx5Px5kVYe0PQoGI0",
@@ -128,7 +128,7 @@
         "width": 300
       },
       "name": "Tourist History",
-      "releaseDate": "2010-02-17",
+      "releaseDate": "2010-10-18",
       "trackCount": 10,
       "trackIds": [
         "3TzTMMTo17UExvHyX4Ecy4",
@@ -156,7 +156,7 @@
         "width": 300
       },
       "name": "Life of Leisure",
-      "releaseDate": "2009-09-08",
+      "releaseDate": "2009-09-15",
       "trackCount": 6,
       "trackIds": [
         "6oFBHDOIyA01QkiEWAJcYS",
@@ -303,40 +303,41 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 225426,
+      "durationMs": 225000,
       "id": "00829N8kbRmuLpppY407Qb",
       "image": {
         "height": 300,
         "url": "/playwright-fixtures/art/652186e1fec542c9.jpg",
         "width": 300
       },
-      "name": "Eat That Up, Its Good for You",
+      "name": "Eat That Up, It’s Good for You",
       "ref": "spotify:track:00829N8kbRmuLpppY407Qb",
-      "trackNumber": 9
+      "trackNumber": 9,
+      "musicbrainzRecordingId": "5dabd513-6e5a-4d95-a534-35cb3a4cc976",
+      "isrc": "FRU700900117"
     },
     "02kYCQFBEHKpArFdOyJVxt": {
       "addedAt": 1689361194000,
       "album": {
         "id": "2WcHHCuMlmZRLpvCvtTITw",
-        "name": "The Book Of Secrets"
+        "name": "The Book of Secrets"
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/1JdeDdujDbS6ZeSlkXqx3a",
           "name": "Loreena McKennitt"
         }
       ],
       "artistsDisplay": "Loreena McKennitt",
-      "durationMs": 431173,
-      "externalUrl": "https://open.spotify.com/track/02kYCQFBEHKpArFdOyJVxt",
+      "durationMs": 431066,
       "id": "02kYCQFBEHKpArFdOyJVxt",
       "image": {
         "url": "/playwright-fixtures/art/c2156c6b6bba833f.jpg"
       },
       "isrc": "CAQ119700073",
-      "name": "Dante's Prayer",
+      "name": "Dante’s Prayer",
       "ref": "spotify:track:02kYCQFBEHKpArFdOyJVxt",
-      "trackNumber": 8
+      "trackNumber": 8,
+      "musicbrainzRecordingId": "5af40b15-8b71-4362-b110-e362ebb02980"
     },
     "02ppMPbg1OtEdHgoPqoqju": {
       "album": {
@@ -358,7 +359,9 @@
       },
       "name": "Reckoner",
       "ref": "spotify:track:02ppMPbg1OtEdHgoPqoqju",
-      "trackNumber": 7
+      "trackNumber": 7,
+      "musicbrainzRecordingId": "d9b46ecb-5472-4dcd-8fa4-dd6723189e27",
+      "isrc": "GBSTK0700007"
     },
     "0JzkITZpPqKEvim8jmkfM6": {
       "addedAt": 1313508543000,
@@ -368,21 +371,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2sJ5Iicthbc9d8Sl1dpeSB",
           "name": "Denison Witmer"
         }
       ],
       "artistsDisplay": "Denison Witmer",
       "durationMs": 146973,
-      "externalUrl": "https://open.spotify.com/track/0JzkITZpPqKEvim8jmkfM6",
       "id": "0JzkITZpPqKEvim8jmkfM6",
       "image": {
         "url": "/playwright-fixtures/art/30205af60024d97d.jpg"
       },
-      "isrc": "US28B0600503",
+      "isrc": "TCAEU2034341",
       "name": "Miles",
       "ref": "spotify:track:0JzkITZpPqKEvim8jmkfM6",
-      "trackNumber": 7
+      "trackNumber": 7,
+      "musicbrainzRecordingId": "00f3cdf9-f84a-43db-9629-3af8f4b1de2a"
     },
     "0LtOwyZoSNZKJWHqjzADpW": {
       "album": {
@@ -395,7 +397,7 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 192960,
+      "durationMs": 193000,
       "id": "0LtOwyZoSNZKJWHqjzADpW",
       "image": {
         "height": 300,
@@ -404,7 +406,9 @@
       },
       "name": "Feels Like We Only Go Backwards",
       "ref": "spotify:track:0LtOwyZoSNZKJWHqjzADpW",
-      "trackNumber": 7
+      "trackNumber": 7,
+      "musicbrainzRecordingId": "74bbaf1e-220c-4329-b494-bcfd7da17ec0",
+      "isrc": "AUUM71200493"
     },
     "0YJ9FWWHn9EfnN0lHwbzvV": {
       "album": {
@@ -426,7 +430,9 @@
       },
       "name": "Jigsaw Falling Into Place",
       "ref": "spotify:track:0YJ9FWWHn9EfnN0lHwbzvV",
-      "trackNumber": 9
+      "trackNumber": 9,
+      "musicbrainzRecordingId": "31600df4-e6dd-48ca-9f6b-8804027d8d6e",
+      "isrc": "GBSTK0700009"
     },
     "0YqpRAVFiSdjydVG0c5NYM": {
       "addedAt": 1313508484000,
@@ -436,13 +442,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/28V657x2IVJnSW3Srw6Ubd",
           "name": "Someone Still Loves You Boris Yeltsin"
         }
       ],
       "artistsDisplay": "Someone Still Loves You Boris Yeltsin",
-      "durationMs": 205533,
-      "externalUrl": "https://open.spotify.com/track/0YqpRAVFiSdjydVG0c5NYM",
+      "durationMs": 171000,
       "id": "0YqpRAVFiSdjydVG0c5NYM",
       "image": {
         "url": "/playwright-fixtures/art/e1f8d17cb211bc14.jpg"
@@ -450,7 +454,8 @@
       "isrc": "US3R40815101",
       "name": "Glue Girls",
       "ref": "spotify:track:0YqpRAVFiSdjydVG0c5NYM",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "e3245d49-ca5c-46e3-9d13-1f99f12f628b"
     },
     "0YuePEX4KyfLIPMdNLPwgQ": {
       "album": {
@@ -463,7 +468,7 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 186640,
+      "durationMs": 186000,
       "id": "0YuePEX4KyfLIPMdNLPwgQ",
       "image": {
         "height": 300,
@@ -472,31 +477,31 @@
       },
       "name": "Endors Toi",
       "ref": "spotify:track:0YuePEX4KyfLIPMdNLPwgQ",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "90f672be-46df-4255-911e-1286030edcb0",
+      "isrc": "AUUM71200488"
     },
     "0h4jHdNzUrV9eGR2PT5R8c": {
       "addedAt": 1689361194000,
       "album": {
         "id": "1AL5oXZRtTc8PyhcTwg4xQ",
-        "name": "Texas Flood (Legacy Edition)"
+        "name": "Rock Masters: Texas Flood"
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/5fsDcuclIe8ZiBD5P787K1",
           "name": "Stevie Ray Vaughan"
         }
       ],
       "artistsDisplay": "Stevie Ray Vaughan",
-      "durationMs": 297373,
-      "externalUrl": "https://open.spotify.com/track/0h4jHdNzUrV9eGR2PT5R8c",
+      "durationMs": 289927,
       "id": "0h4jHdNzUrV9eGR2PT5R8c",
       "image": {
         "url": "/playwright-fixtures/art/4c748b7ebac96838.jpg"
       },
-      "isrc": "USSM18300426",
-      "name": "Lenny",
+      "name": "You Better Leave My Gal Alone",
       "ref": "spotify:track:0h4jHdNzUrV9eGR2PT5R8c",
-      "trackNumber": 10
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "e5c09f0f-f882-4a3b-aaad-962e9d7decfb"
     },
     "0inVaFJ9yKJRBbvKKwSjz3": {
       "addedAt": 1689361194000,
@@ -506,21 +511,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/7w29UYBi0qsHi5RTcv3lmA",
           "name": "Björk"
         }
       ],
       "artistsDisplay": "Björk",
-      "durationMs": 255173,
-      "externalUrl": "https://open.spotify.com/track/0inVaFJ9yKJRBbvKKwSjz3",
+      "durationMs": 255293,
       "id": "0inVaFJ9yKJRBbvKKwSjz3",
       "image": {
         "url": "/playwright-fixtures/art/eca9861bf63cf4f9.jpg"
       },
-      "isrc": "GBBTF0200128",
+      "isrc": "GBALW9700071",
       "name": "Hunter",
       "ref": "spotify:track:0inVaFJ9yKJRBbvKKwSjz3",
-      "trackNumber": 10
+      "trackNumber": 10,
+      "musicbrainzRecordingId": "95be89c5-f55f-40a8-96bd-7a285c348096"
     },
     "0mMlo76aVZHpuvoR6fjBSK": {
       "album": {
@@ -533,7 +537,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 205069,
+      "durationMs": 205000,
       "id": "0mMlo76aVZHpuvoR6fjBSK",
       "image": {
         "height": 300,
@@ -542,7 +546,9 @@
       },
       "name": "Thank You",
       "ref": "spotify:track:0mMlo76aVZHpuvoR6fjBSK",
-      "trackNumber": 5
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "1fdb1f10-6047-4464-a5af-3e109c4e91f7",
+      "isrc": "USA2P2416227"
     },
     "0oYM7W0ggjydEJt3aZfEah": {
       "album": {
@@ -555,7 +561,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 205717,
+      "durationMs": 205795,
       "id": "0oYM7W0ggjydEJt3aZfEah",
       "image": {
         "height": 300,
@@ -564,7 +570,8 @@
       },
       "name": "That Day Came",
       "ref": "spotify:track:0oYM7W0ggjydEJt3aZfEah",
-      "trackNumber": 7
+      "trackNumber": 7,
+      "musicbrainzRecordingId": "43055d41-8125-4b7c-b388-dd6ac43538bd"
     },
     "0pJTrMWCiR0TuJ5FApIqrz": {
       "album": {
@@ -577,40 +584,41 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 312213,
+      "durationMs": 312000,
       "id": "0pJTrMWCiR0TuJ5FApIqrz",
       "image": {
         "height": 300,
         "url": "/playwright-fixtures/art/33dae541415fc8a2.jpg",
         "width": 300
       },
-      "name": "Music To Walk Home By",
+      "name": "Music to Walk Home By",
       "ref": "spotify:track:0pJTrMWCiR0TuJ5FApIqrz",
-      "trackNumber": 5
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "73dbd5a0-03f1-4d78-9e36-71222112e895",
+      "isrc": "AUUM71200491"
     },
     "0vxW3O5iVExkZ85iKnASOh": {
       "addedAt": 1313508671000,
       "album": {
         "id": "4Q5tkG2i4EfKrvCzu1SxBe",
-        "name": "From A Basement On The Hill"
+        "name": "From a Basement on the Hill"
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2ApaG60P4r0yhBoDCGD8YG",
           "name": "Elliott Smith"
         }
       ],
       "artistsDisplay": "Elliott Smith",
-      "durationMs": 147240,
-      "externalUrl": "https://open.spotify.com/track/0vxW3O5iVExkZ85iKnASOh",
+      "durationMs": 147306,
       "id": "0vxW3O5iVExkZ85iKnASOh",
       "image": {
         "url": "/playwright-fixtures/art/1366ddf15f3f7a58.jpg"
       },
-      "isrc": "USKRS1052402",
-      "name": "Let's Get Lost",
+      "isrc": "GBCEL0300416",
+      "name": "Let’s Get Lost",
       "ref": "spotify:track:0vxW3O5iVExkZ85iKnASOh",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "1e3abf6b-f9dd-4ac8-ac16-98fa8de6595c"
     },
     "0zo5H2QWXCkarmPSK2KJvH": {
       "album": {
@@ -623,7 +631,7 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 164186,
+      "durationMs": 164000,
       "id": "0zo5H2QWXCkarmPSK2KJvH",
       "image": {
         "height": 300,
@@ -632,7 +640,9 @@
       },
       "name": "Something Good Can Work",
       "ref": "spotify:track:0zo5H2QWXCkarmPSK2KJvH",
-      "trackNumber": 6
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "4c9f771c-289c-47a6-b58d-1cd302b47b3f",
+      "isrc": "FRU700900101"
     },
     "15irEKZ9D6FQqLoZ1qJ1Cx": {
       "album": {
@@ -645,7 +655,7 @@
         }
       ],
       "artistsDisplay": "Radiohead",
-      "durationMs": 129679,
+      "durationMs": 129680,
       "id": "15irEKZ9D6FQqLoZ1qJ1Cx",
       "image": {
         "height": 300,
@@ -654,7 +664,9 @@
       },
       "name": "Faust Arp",
       "ref": "spotify:track:15irEKZ9D6FQqLoZ1qJ1Cx",
-      "trackNumber": 6
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "ffac3cb1-a5e9-4f31-952d-45323f3640d5",
+      "isrc": "GBSTK0700006"
     },
     "17e7keLZZv446lzn1veEGP": {
       "album": {
@@ -667,7 +679,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 392875,
+      "durationMs": 392937,
       "id": "17e7keLZZv446lzn1veEGP",
       "image": {
         "height": 300,
@@ -676,7 +688,8 @@
       },
       "name": "Lift Us Up (Something Wicked This Way Comes)",
       "ref": "spotify:track:17e7keLZZv446lzn1veEGP",
-      "trackNumber": 6
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "ba4ce2e6-4e68-44da-b147-e55c49f49e6e"
     },
     "19J90GDt9oQxIAUhDrsw5R": {
       "album": {
@@ -689,7 +702,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 264026,
+      "durationMs": 264101,
       "id": "19J90GDt9oQxIAUhDrsw5R",
       "image": {
         "height": 300,
@@ -698,7 +711,8 @@
       },
       "name": "Firenze",
       "ref": "spotify:track:19J90GDt9oQxIAUhDrsw5R",
-      "trackNumber": 8
+      "trackNumber": 8,
+      "musicbrainzRecordingId": "f3cb169b-a157-4fd3-ae72-a68f94ab6f25"
     },
     "1JIIgaf57phiom9Zxv50UL": {
       "addedAt": 1313507680000,
@@ -708,13 +722,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/3NChzMpu9exTlNPiqUQ2DE",
           "name": "Thrice"
         }
       ],
       "artistsDisplay": "Thrice",
-      "durationMs": 240426,
-      "externalUrl": "https://open.spotify.com/track/1JIIgaf57phiom9Zxv50UL",
+      "durationMs": 242626,
       "id": "1JIIgaf57phiom9Zxv50UL",
       "image": {
         "url": "/playwright-fixtures/art/1736e2abec43c9db.jpg"
@@ -722,7 +734,8 @@
       "isrc": "USUM70504406",
       "name": "Atlantic",
       "ref": "spotify:track:1JIIgaf57phiom9Zxv50UL",
-      "trackNumber": 4
+      "trackNumber": 4,
+      "musicbrainzRecordingId": "b83f978a-d39a-4c7a-867c-1e9e64f39d80"
     },
     "1JmRbZclLHgneDrpyA9e3X": {
       "album": {
@@ -735,7 +748,7 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 167773,
+      "durationMs": 168000,
       "id": "1JmRbZclLHgneDrpyA9e3X",
       "image": {
         "height": 300,
@@ -744,7 +757,9 @@
       },
       "name": "Undercover Martyn",
       "ref": "spotify:track:1JmRbZclLHgneDrpyA9e3X",
-      "trackNumber": 3
+      "trackNumber": 7,
+      "musicbrainzRecordingId": "64bca479-8a95-4ebd-a1db-bff355892b62",
+      "isrc": "FRU700900115"
     },
     "1U3BASc885MPCYOzYwOIpO": {
       "addedAt": 1775365948000,
@@ -754,21 +769,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/1l9d7B8W0IHy3LqWsxP2SH",
           "name": "Phantogram"
         }
       ],
       "artistsDisplay": "Phantogram",
-      "durationMs": 249066,
-      "externalUrl": "https://open.spotify.com/track/1U3BASc885MPCYOzYwOIpO",
+      "durationMs": 249000,
       "id": "1U3BASc885MPCYOzYwOIpO",
       "image": {
         "url": "/playwright-fixtures/art/ec2280cfdb4cd10c.jpg"
       },
-      "isrc": "USBS50931058",
+      "isrc": "GBEQT0901157",
       "name": "When I'm Small",
       "ref": "spotify:track:1U3BASc885MPCYOzYwOIpO",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "769cee17-22ea-42b9-9483-9df9d97780b3"
     },
     "1kxeWHF9PrCVZHvVskv8lg": {
       "addedAt": 1689361194000,
@@ -778,13 +792,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x",
           "name": "Kanye West"
         }
       ],
       "artistsDisplay": "Kanye West",
-      "durationMs": 270306,
-      "externalUrl": "https://open.spotify.com/track/1kxeWHF9PrCVZHvVskv8lg",
+      "durationMs": 270000,
       "id": "1kxeWHF9PrCVZHvVskv8lg",
       "image": {
         "url": "/playwright-fixtures/art/68f6dde5ef6c58e8.jpg"
@@ -792,7 +804,8 @@
       "isrc": "USUM70837229",
       "name": "Love Lockdown",
       "ref": "spotify:track:1kxeWHF9PrCVZHvVskv8lg",
-      "trackNumber": 5
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "11bc5236-54da-4009-a0ed-589e9cb83cb9"
     },
     "1l0LSsR0TxeDkeKRNZWjyb": {
       "album": {
@@ -805,7 +818,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 390494,
+      "durationMs": 390559,
       "id": "1l0LSsR0TxeDkeKRNZWjyb",
       "image": {
         "height": 300,
@@ -814,7 +827,8 @@
       },
       "name": "The Next Voice You Hear",
       "ref": "spotify:track:1l0LSsR0TxeDkeKRNZWjyb",
-      "trackNumber": 5
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "4f9fdf2c-3423-40b2-a451-2c194cbff037"
     },
     "1tnZxHryc2wWtjUZC1LQw5": {
       "addedAt": 1729541690000,
@@ -824,13 +838,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/4V8LLVI7PbaPR0K2TGSxFF",
           "name": "Tyler, The Creator"
         }
       ],
       "artistsDisplay": "Tyler, The Creator",
-      "durationMs": 284363,
-      "externalUrl": "https://open.spotify.com/track/1tnZxHryc2wWtjUZC1LQw5",
+      "durationMs": 287693,
       "id": "1tnZxHryc2wWtjUZC1LQw5",
       "image": {
         "url": "/playwright-fixtures/art/96fb131099e441db.jpg"
@@ -838,7 +850,8 @@
       "isrc": "USQX92405785",
       "name": "Noid",
       "ref": "spotify:track:1tnZxHryc2wWtjUZC1LQw5",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "a411601d-d5ed-4ee8-b084-8b90c27cc382"
     },
     "1ykwKgmQkeih848JQmDF4C": {
       "addedAt": 1313507650000,
@@ -848,13 +861,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/3NChzMpu9exTlNPiqUQ2DE",
           "name": "Thrice"
         }
       ],
       "artistsDisplay": "Thrice",
       "durationMs": 232493,
-      "externalUrl": "https://open.spotify.com/track/1ykwKgmQkeih848JQmDF4C",
       "id": "1ykwKgmQkeih848JQmDF4C",
       "image": {
         "url": "/playwright-fixtures/art/df0c90a4485bcbf8.jpg"
@@ -862,7 +873,8 @@
       "isrc": "USVR90955505",
       "name": "In Exile",
       "ref": "spotify:track:1ykwKgmQkeih848JQmDF4C",
-      "trackNumber": 5
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "90203610-b35d-4265-930c-6b40a3b0e506"
     },
     "230SHXjjyWkT7Zorx6hsiy": {
       "album": {
@@ -875,7 +887,7 @@
         }
       ],
       "artistsDisplay": "Washed Out",
-      "durationMs": 168680,
+      "durationMs": 171000,
       "id": "230SHXjjyWkT7Zorx6hsiy",
       "image": {
         "height": 300,
@@ -884,7 +896,9 @@
       },
       "name": "New Theory",
       "ref": "spotify:track:230SHXjjyWkT7Zorx6hsiy",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "803108ad-21b0-4901-b094-e6128b551b60",
+      "isrc": "USMEX0800097"
     },
     "273274Dx2I7ppuGyair64k": {
       "addedAt": 1313508493000,
@@ -894,13 +908,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/28V657x2IVJnSW3Srw6Ubd",
           "name": "Someone Still Loves You Boris Yeltsin"
         }
       ],
       "artistsDisplay": "Someone Still Loves You Boris Yeltsin",
-      "durationMs": 191706,
-      "externalUrl": "https://open.spotify.com/track/273274Dx2I7ppuGyair64k",
+      "durationMs": 192000,
       "id": "273274Dx2I7ppuGyair64k",
       "image": {
         "url": "/playwright-fixtures/art/e1f8d17cb211bc14.jpg"
@@ -908,7 +920,8 @@
       "isrc": "US3R40815106",
       "name": "Some Constellation",
       "ref": "spotify:track:273274Dx2I7ppuGyair64k",
-      "trackNumber": 6
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "fabc8339-8615-4207-a665-aa4dc4330c57"
     },
     "27OqNFBwYkOOZKhXShri4n": {
       "addedAt": 1729627163000,
@@ -918,13 +931,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/1GLnyPuL45vOsZPs5iANcC",
           "name": "Sematary"
         }
       ],
       "artistsDisplay": "Sematary",
       "durationMs": 128450,
-      "externalUrl": "https://open.spotify.com/track/27OqNFBwYkOOZKhXShri4n",
       "id": "27OqNFBwYkOOZKhXShri4n",
       "image": {
         "url": "/playwright-fixtures/art/0ebf84bb11a5da56.jpg"
@@ -932,7 +943,8 @@
       "isrc": "QZHN81940404",
       "name": "Cemetery",
       "ref": "spotify:track:27OqNFBwYkOOZKhXShri4n",
-      "trackNumber": 10
+      "trackNumber": 11,
+      "musicbrainzRecordingId": "439eac64-77e7-45b5-9f55-b205d154818c"
     },
     "29Y4kb2iGiKisY8OzpR8tz": {
       "album": {
@@ -945,7 +957,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 319488,
+      "durationMs": 319559,
       "id": "29Y4kb2iGiKisY8OzpR8tz",
       "image": {
         "height": 300,
@@ -954,7 +966,8 @@
       },
       "name": "Ascension",
       "ref": "spotify:track:29Y4kb2iGiKisY8OzpR8tz",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "aea7f880-1cbb-47c7-a1bc-31111e3df0be"
     },
     "2Gl1Qdx5Px5kVYe0PQoGI0": {
       "album": {
@@ -967,7 +980,7 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 201960,
+      "durationMs": 202000,
       "id": "2Gl1Qdx5Px5kVYe0PQoGI0",
       "image": {
         "height": 300,
@@ -976,31 +989,31 @@
       },
       "name": "Be Above It",
       "ref": "spotify:track:2Gl1Qdx5Px5kVYe0PQoGI0",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "7d62c3af-805f-489e-b9a0-83daf4af8f2e",
+      "isrc": "AUUM71200487"
     },
     "2HBjPMwy9yAoMkUB1cSg2p": {
       "addedAt": 1729574551000,
       "album": {
         "id": "7uCnCAztzPYMtlNOEBLjqM",
-        "name": "Pieces Of A Dream"
+        "name": "Pieces of a Dream"
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/1wlzPS1hSNrkriIIwLFTmU",
           "name": "MIKE"
         }
       ],
       "artistsDisplay": "MIKE",
-      "durationMs": 158652,
-      "externalUrl": "https://open.spotify.com/track/2HBjPMwy9yAoMkUB1cSg2p",
+      "durationMs": 158642,
       "id": "2HBjPMwy9yAoMkUB1cSg2p",
       "image": {
         "url": "/playwright-fixtures/art/0c7bc2749020182c.jpg"
       },
-      "isrc": "GBBPW2401238",
-      "name": "Pieces Of A Dream",
+      "name": "Pieces of a Dream",
       "ref": "spotify:track:2HBjPMwy9yAoMkUB1cSg2p",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "b34021b4-f338-4062-ac83-587c07a362c1"
     },
     "2LlQb7Uoj1kKyGhlkBf9aC": {
       "addedAt": 1689361194000,
@@ -1010,21 +1023,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/3fMbdgg4jU18AjLCKBhRSm",
           "name": "Michael Jackson"
         }
       ],
       "artistsDisplay": "Michael Jackson",
-      "durationMs": 358807,
-      "externalUrl": "https://open.spotify.com/track/2LlQb7Uoj1kKyGhlkBf9aC",
+      "durationMs": 359000,
       "id": "2LlQb7Uoj1kKyGhlkBf9aC",
       "image": {
         "url": "/playwright-fixtures/art/c361aa578869c584.jpg"
       },
-      "isrc": "USSM19902989",
+      "isrc": "USSM18200002",
       "name": "Thriller",
       "ref": "spotify:track:2LlQb7Uoj1kKyGhlkBf9aC",
-      "trackNumber": 4
+      "trackNumber": 4,
+      "musicbrainzRecordingId": "8403caf8-3714-46da-934c-1fe91a049540"
     },
     "2MELKsZzViyt0wMAxORdPV": {
       "addedAt": 1689361194000,
@@ -1034,21 +1046,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/6JoxwT8CwvpxxNaP55R6q2",
           "name": "The Helio Sequence"
         }
       ],
       "artistsDisplay": "The Helio Sequence",
-      "durationMs": 269680,
-      "externalUrl": "https://open.spotify.com/track/2MELKsZzViyt0wMAxORdPV",
+      "durationMs": 269000,
       "id": "2MELKsZzViyt0wMAxORdPV",
       "image": {
         "url": "/playwright-fixtures/art/a6f0a3fb6c2f9be0.jpg"
       },
-      "isrc": "USSUB0770908",
+      "isrc": "USSUB1827308",
       "name": "Hallelujah",
       "ref": "spotify:track:2MELKsZzViyt0wMAxORdPV",
-      "trackNumber": 8
+      "trackNumber": 8,
+      "musicbrainzRecordingId": "5f8f8bfa-23c4-474e-9132-6513916f83ae"
     },
     "2UYHP0RQqPFvue0Ygs5Amm": {
       "album": {
@@ -1061,7 +1072,7 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 353933,
+      "durationMs": 354000,
       "id": "2UYHP0RQqPFvue0Ygs5Amm",
       "image": {
         "height": 300,
@@ -1070,7 +1081,9 @@
       },
       "name": "Keep On Lying",
       "ref": "spotify:track:2UYHP0RQqPFvue0Ygs5Amm",
-      "trackNumber": 8
+      "trackNumber": 8,
+      "musicbrainzRecordingId": "6f7e13b5-cfa1-41fa-9a36-fd40500c73cd",
+      "isrc": "AUUM71200494"
     },
     "2mWfVxEo4xZYDaz0v7hYrN": {
       "album": {
@@ -1083,7 +1096,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 195109,
+      "durationMs": 195000,
       "id": "2mWfVxEo4xZYDaz0v7hYrN",
       "image": {
         "height": 300,
@@ -1092,7 +1105,9 @@
       },
       "name": "Juna",
       "ref": "spotify:track:2mWfVxEo4xZYDaz0v7hYrN",
-      "trackNumber": 7
+      "trackNumber": 7,
+      "musicbrainzRecordingId": "016d187f-0e11-4171-82e9-15f04fafa097",
+      "isrc": "USA2P2416229"
     },
     "2pnnKbarWMmL28U2C3E7OS": {
       "addedAt": 1777220557000,
@@ -1102,13 +1117,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/0NB5HROxc8dDBXpkIi1v3d",
           "name": "Remi Wolf"
         }
       ],
       "artistsDisplay": "Remi Wolf",
       "durationMs": 266366,
-      "externalUrl": "https://open.spotify.com/track/2pnnKbarWMmL28U2C3E7OS",
       "id": "2pnnKbarWMmL28U2C3E7OS",
       "image": {
         "url": "/playwright-fixtures/art/5102e4645ef6af6d.jpg"
@@ -1116,7 +1129,8 @@
       "isrc": "USUG12401937",
       "name": "Cherries & Cream",
       "ref": "spotify:track:2pnnKbarWMmL28U2C3E7OS",
-      "trackNumber": 6
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "2000649f-1001-4073-b98f-230abac8b940"
     },
     "2qmmnbJ9JR3f7vofbyje5r": {
       "album": {
@@ -1129,7 +1143,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 234853,
+      "durationMs": 235000,
       "id": "2qmmnbJ9JR3f7vofbyje5r",
       "image": {
         "height": 300,
@@ -1138,7 +1152,9 @@
       },
       "name": "Slow Dance",
       "ref": "spotify:track:2qmmnbJ9JR3f7vofbyje5r",
-      "trackNumber": 4
+      "trackNumber": 4,
+      "musicbrainzRecordingId": "b073c842-791f-4a8b-8073-2ab3d58dc770",
+      "isrc": "USA2P2416226"
     },
     "2zHaaHrJr6NvMDnVqVplmR": {
       "addedAt": 1740451140000,
@@ -1148,21 +1164,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/5zIE5XrsBLymJoVVYznZlL",
           "name": "jackzebra"
         }
       ],
       "artistsDisplay": "jackzebra",
-      "durationMs": 126979,
-      "externalUrl": "https://open.spotify.com/track/2zHaaHrJr6NvMDnVqVplmR",
+      "durationMs": 147000,
       "id": "2zHaaHrJr6NvMDnVqVplmR",
       "image": {
         "url": "/playwright-fixtures/art/5d86aa889ce927b6.jpg"
       },
-      "isrc": "QZES82549838",
-      "name": "黑色",
+      "isrc": "QZES82549820",
+      "name": "无病呻吟",
       "ref": "spotify:track:2zHaaHrJr6NvMDnVqVplmR",
-      "trackNumber": 19
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "770656f7-57d0-4ee0-a0df-9454a27bf27b"
     },
     "32fwe7MW5koort1Ua3YFx6": {
       "album": {
@@ -1175,7 +1190,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 180289,
+      "durationMs": 180000,
       "id": "32fwe7MW5koort1Ua3YFx6",
       "image": {
         "height": 300,
@@ -1184,7 +1199,9 @@
       },
       "name": "Terrapin",
       "ref": "spotify:track:32fwe7MW5koort1Ua3YFx6",
-      "trackNumber": 6
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "4be2aed9-3719-4655-951c-51f7e488a569",
+      "isrc": "USA2P2416228"
     },
     "33JMMgxQKL3zJsZeMNC3gR": {
       "album": {
@@ -1197,7 +1214,7 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 359946,
+      "durationMs": 361000,
       "id": "33JMMgxQKL3zJsZeMNC3gR",
       "image": {
         "height": 300,
@@ -1206,7 +1223,9 @@
       },
       "name": "Nothing That Has Happened So Far Has Been Anything We Could Control",
       "ref": "spotify:track:33JMMgxQKL3zJsZeMNC3gR",
-      "trackNumber": 11
+      "trackNumber": 11,
+      "musicbrainzRecordingId": "3d8b3457-ce65-47f4-98b6-f801c269f893",
+      "isrc": "AUUM71200497"
     },
     "35YyxFpE0ZTOoqFx5bADW8": {
       "album": {
@@ -1228,7 +1247,9 @@
       },
       "name": "Nude",
       "ref": "spotify:track:35YyxFpE0ZTOoqFx5bADW8",
-      "trackNumber": 3
+      "trackNumber": 3,
+      "musicbrainzRecordingId": "f3bea96c-5ebf-4d37-990d-14f1bc281459",
+      "isrc": "GBSTK0700003"
     },
     "3OjjlGf0bwFLQaDiFn5WLk": {
       "album": {
@@ -1241,7 +1262,7 @@
         }
       ],
       "artistsDisplay": "Washed Out",
-      "durationMs": 116960,
+      "durationMs": 122000,
       "id": "3OjjlGf0bwFLQaDiFn5WLk",
       "image": {
         "height": 300,
@@ -1250,7 +1271,9 @@
       },
       "name": "Lately",
       "ref": "spotify:track:3OjjlGf0bwFLQaDiFn5WLk",
-      "trackNumber": 5
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "25cdc931-cb1d-475a-9bbe-0d2e7fb7d12a",
+      "isrc": "USMEX0800100"
     },
     "3S6qD3X5lXJEzzjzfytC5u": {
       "addedAt": 1775365948000,
@@ -1260,13 +1283,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/1TtJ8j22Roc24e2Jx3OcU4",
           "name": "Purity Ring"
         }
       ],
       "artistsDisplay": "Purity Ring",
-      "durationMs": 217201,
-      "externalUrl": "https://open.spotify.com/track/3S6qD3X5lXJEzzjzfytC5u",
+      "durationMs": 217200,
       "id": "3S6qD3X5lXJEzzjzfytC5u",
       "image": {
         "url": "/playwright-fixtures/art/97cb1c08500010c5.jpg"
@@ -1274,7 +1295,8 @@
       "isrc": "GBAFL1400342",
       "name": "begin again",
       "ref": "spotify:track:3S6qD3X5lXJEzzjzfytC5u",
-      "trackNumber": 6
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "8793749c-a8fe-48a0-a03d-b20ef9a393bf"
     },
     "3TzTMMTo17UExvHyX4Ecy4": {
       "album": {
@@ -1287,16 +1309,18 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 214253,
+      "durationMs": 214000,
       "id": "3TzTMMTo17UExvHyX4Ecy4",
       "image": {
         "height": 300,
         "url": "/playwright-fixtures/art/652186e1fec542c9.jpg",
         "width": 300
       },
-      "name": "Cigarettes In the Theatre",
+      "name": "Cigarettes in the Theatre",
       "ref": "spotify:track:3TzTMMTo17UExvHyX4Ecy4",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "0248fb48-e884-4358-b0e2-74c8fe9c8d92",
+      "isrc": "FRU700900112"
     },
     "3YQfcHfpB5yugQXIzZTfb5": {
       "album": {
@@ -1309,16 +1333,18 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 190866,
+      "durationMs": 190000,
       "id": "3YQfcHfpB5yugQXIzZTfb5",
       "image": {
         "height": 300,
         "url": "/playwright-fixtures/art/652186e1fec542c9.jpg",
         "width": 300
       },
-      "name": "You're Not Stubborn",
+      "name": "You’re Not Stubborn",
       "ref": "spotify:track:3YQfcHfpB5yugQXIzZTfb5",
-      "trackNumber": 10
+      "trackNumber": 10,
+      "musicbrainzRecordingId": "a7a58d33-07c4-49a9-8b83-f338a48c9476",
+      "isrc": "FRU700900118"
     },
     "3awweDjWIuXNMogMClJnvE": {
       "album": {
@@ -1331,7 +1357,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 207795,
+      "durationMs": 208000,
       "id": "3awweDjWIuXNMogMClJnvE",
       "image": {
         "height": 300,
@@ -1340,7 +1366,9 @@
       },
       "name": "Sexy to Someone",
       "ref": "spotify:track:3awweDjWIuXNMogMClJnvE",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "4b4e3304-8655-4e2e-a91c-192a0f486134",
+      "isrc": "USA2P2416224"
     },
     "3lnEcmIHlkeqcgDiZ5cgN3": {
       "album": {
@@ -1353,7 +1381,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 205072,
+      "durationMs": 205000,
       "id": "3lnEcmIHlkeqcgDiZ5cgN3",
       "image": {
         "height": 300,
@@ -1362,7 +1390,9 @@
       },
       "name": "Pier 4",
       "ref": "spotify:track:3lnEcmIHlkeqcgDiZ5cgN3",
-      "trackNumber": 11
+      "trackNumber": 11,
+      "musicbrainzRecordingId": "b092f031-e8f9-4a6c-a991-0a051b9b0665",
+      "isrc": "USA2P2416233"
     },
     "3pANfZVFdtuVnJsE6xa5Ox": {
       "addedAt": 1729563109000,
@@ -1372,13 +1402,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2uYWxilOVlUdk4oV9DvwqK",
           "name": "Mitski"
         }
       ],
       "artistsDisplay": "Mitski",
       "durationMs": 137141,
-      "externalUrl": "https://open.spotify.com/track/3pANfZVFdtuVnJsE6xa5Ox",
       "id": "3pANfZVFdtuVnJsE6xa5Ox",
       "image": {
         "url": "/playwright-fixtures/art/1d6ba3d3cdbd3a2d.jpg"
@@ -1386,7 +1414,8 @@
       "isrc": "USJ5G1815007",
       "name": "Me and My Husband",
       "ref": "spotify:track:3pANfZVFdtuVnJsE6xa5Ox",
-      "trackNumber": 7
+      "trackNumber": 7,
+      "musicbrainzRecordingId": "aa2e409c-ab42-4cf4-b6bb-005ff1dfb2a3"
     },
     "3qAkUP6xTxl7CzbYEVisss": {
       "addedAt": 1740451140000,
@@ -1396,21 +1425,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/5zIE5XrsBLymJoVVYznZlL",
           "name": "jackzebra"
         }
       ],
       "artistsDisplay": "jackzebra",
-      "durationMs": 112215,
-      "externalUrl": "https://open.spotify.com/track/3qAkUP6xTxl7CzbYEVisss",
+      "durationMs": 113000,
       "id": "3qAkUP6xTxl7CzbYEVisss",
       "image": {
         "url": "/playwright-fixtures/art/5d86aa889ce927b6.jpg"
       },
-      "isrc": "QZES82549824",
-      "name": "太乱太多太错",
+      "isrc": "QZES82549821",
+      "name": "天空飘来五个字",
       "ref": "spotify:track:3qAkUP6xTxl7CzbYEVisss",
-      "trackNumber": 5
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "92ff4ded-8636-45b0-81b7-58eb631d1122"
     },
     "3qiz8r4kKzXVlMTWGu3LiF": {
       "addedAt": 1729555324000,
@@ -1420,21 +1448,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2Jv5eshHtLycR6R8KQCdc4",
           "name": "Grizzly Bear"
         }
       ],
       "artistsDisplay": "Grizzly Bear",
-      "durationMs": 426591,
-      "externalUrl": "https://open.spotify.com/track/3qiz8r4kKzXVlMTWGu3LiF",
+      "durationMs": 428773,
       "id": "3qiz8r4kKzXVlMTWGu3LiF",
       "image": {
         "url": "/playwright-fixtures/art/0386a10446e1b5f7.jpg"
       },
       "isrc": "GBBPW1200150",
-      "name": "Sun In Your Eyes",
+      "name": "Sun in Your Eyes",
       "ref": "spotify:track:3qiz8r4kKzXVlMTWGu3LiF",
-      "trackNumber": 10
+      "trackNumber": 10,
+      "musicbrainzRecordingId": "48efd3db-d6b2-496f-ad75-8c0545b74ed2"
     },
     "3sbgfpOXOMQGMQs68eL1sE": {
       "album": {
@@ -1447,7 +1474,7 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 209386,
+      "durationMs": 210000,
       "id": "3sbgfpOXOMQGMQs68eL1sE",
       "image": {
         "height": 300,
@@ -1456,7 +1483,9 @@
       },
       "name": "Do You Want It All?",
       "ref": "spotify:track:3sbgfpOXOMQGMQs68eL1sE",
-      "trackNumber": 4
+      "trackNumber": 3,
+      "musicbrainzRecordingId": "6ecccb84-66a2-4b94-8b4e-8e65e72277b5",
+      "isrc": "FRU700900114"
     },
     "3uh9V6EpNmR3rmK8xlJZs3": {
       "album": {
@@ -1469,7 +1498,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 247336,
+      "durationMs": 247408,
       "id": "3uh9V6EpNmR3rmK8xlJZs3",
       "image": {
         "height": 300,
@@ -1478,7 +1507,8 @@
       },
       "name": "Welcome Home",
       "ref": "spotify:track:3uh9V6EpNmR3rmK8xlJZs3",
-      "trackNumber": 9
+      "trackNumber": 9,
+      "musicbrainzRecordingId": "d548926d-5740-4ed3-b46a-84a61bccf681"
     },
     "48X4D1FYOShPz2VF3YdfCF": {
       "album": {
@@ -1498,9 +1528,11 @@
         "url": "/playwright-fixtures/art/95111e33fa5b7e2a.jpg",
         "width": 300
       },
-      "name": "House Of Cards",
+      "name": "House of Cards",
       "ref": "spotify:track:48X4D1FYOShPz2VF3YdfCF",
-      "trackNumber": 8
+      "trackNumber": 8,
+      "musicbrainzRecordingId": "29a9d792-151b-4dd4-99ae-25bc853d8895",
+      "isrc": "GBSTK0700008"
     },
     "4EGilW7VYfTULk4RENDfJp": {
       "addedAt": 1775365948000,
@@ -1510,13 +1542,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2mVVjNmdjXZZDvhgQWiakk",
           "name": "Khruangbin"
         }
       ],
       "artistsDisplay": "Khruangbin",
-      "durationMs": 291190,
-      "externalUrl": "https://open.spotify.com/track/4EGilW7VYfTULk4RENDfJp",
+      "durationMs": 291000,
       "id": "4EGilW7VYfTULk4RENDfJp",
       "image": {
         "url": "/playwright-fixtures/art/08d89132831cdc08.jpg"
@@ -1524,7 +1554,8 @@
       "isrc": "USJ5G2538303",
       "name": "White Gloves ii",
       "ref": "spotify:track:4EGilW7VYfTULk4RENDfJp",
-      "trackNumber": 3
+      "trackNumber": 3,
+      "musicbrainzRecordingId": "64dc91cb-e0c7-4014-a791-750e96b8f397"
     },
     "4HuiEuJ7ZW8jewUuZBg6sk": {
       "addedAt": 1777182812000,
@@ -1534,13 +1565,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/6lcwlkAjBPSKnFBZjjZFJs",
           "name": "Alex G"
         }
       ],
       "artistsDisplay": "Alex G",
-      "durationMs": 176146,
-      "externalUrl": "https://open.spotify.com/track/4HuiEuJ7ZW8jewUuZBg6sk",
+      "durationMs": 176000,
       "id": "4HuiEuJ7ZW8jewUuZBg6sk",
       "image": {
         "url": "/playwright-fixtures/art/f49b261f41cbfed5.jpg"
@@ -1548,7 +1577,8 @@
       "isrc": "GBJET1400060",
       "name": "Sarah",
       "ref": "spotify:track:4HuiEuJ7ZW8jewUuZBg6sk",
-      "trackNumber": 15
+      "trackNumber": 15,
+      "musicbrainzRecordingId": "62f3900e-a74f-4001-b7e8-fdac1b26c744"
     },
     "4JLBaHFkjxnbf9X0D8G3zQ": {
       "album": {
@@ -1561,7 +1591,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 170832,
+      "durationMs": 171000,
       "id": "4JLBaHFkjxnbf9X0D8G3zQ",
       "image": {
         "height": 300,
@@ -1570,7 +1600,9 @@
       },
       "name": "Glory of the Snow",
       "ref": "spotify:track:4JLBaHFkjxnbf9X0D8G3zQ",
-      "trackNumber": 10
+      "trackNumber": 10,
+      "musicbrainzRecordingId": "75f78724-93ec-44e4-be66-896d3008ce33",
+      "isrc": "USA2P2416232"
     },
     "4Klyx5dYqZV9YefSecDwDv": {
       "album": {
@@ -1583,16 +1615,18 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 57173,
+      "durationMs": 57000,
       "id": "4Klyx5dYqZV9YefSecDwDv",
       "image": {
         "height": 300,
         "url": "/playwright-fixtures/art/33dae541415fc8a2.jpg",
         "width": 300
       },
-      "name": "She Just Won't Believe Me",
+      "name": "She Just Won’t Believe Me",
       "ref": "spotify:track:4Klyx5dYqZV9YefSecDwDv",
-      "trackNumber": 10
+      "trackNumber": 10,
+      "musicbrainzRecordingId": "e0826219-d510-4210-8203-218533e3e745",
+      "isrc": "AUUM71200496"
     },
     "4MTVOQ8SMdYEgBUkwJv07F": {
       "album": {
@@ -1605,7 +1639,7 @@
         }
       ],
       "artistsDisplay": "Washed Out",
-      "durationMs": 173746,
+      "durationMs": 175000,
       "id": "4MTVOQ8SMdYEgBUkwJv07F",
       "image": {
         "height": 300,
@@ -1614,7 +1648,9 @@
       },
       "name": "You'll See It",
       "ref": "spotify:track:4MTVOQ8SMdYEgBUkwJv07F",
-      "trackNumber": 6
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "d5ba36d2-8224-4f7c-af50-2ff637620ecb",
+      "isrc": "USMEX0800101"
     },
     "4NVVkwjYPkiCCuJZzTo6qd": {
       "album": {
@@ -1627,7 +1663,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 269462,
+      "durationMs": 269534,
       "id": "4NVVkwjYPkiCCuJZzTo6qd",
       "image": {
         "height": 300,
@@ -1636,7 +1672,8 @@
       },
       "name": "Sanctuary",
       "ref": "spotify:track:4NVVkwjYPkiCCuJZzTo6qd",
-      "trackNumber": 4
+      "trackNumber": 4,
+      "musicbrainzRecordingId": "60ca1a1e-a456-424a-b4de-1d11ccceffdd"
     },
     "4SFJBLKQnddNn8h2N52EKu": {
       "album": {
@@ -1649,7 +1686,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 375065,
+      "durationMs": 375121,
       "id": "4SFJBLKQnddNn8h2N52EKu",
       "image": {
         "height": 300,
@@ -1658,7 +1695,8 @@
       },
       "name": "On Your Way Sweet Soul",
       "ref": "spotify:track:4SFJBLKQnddNn8h2N52EKu",
-      "trackNumber": 10
+      "trackNumber": 10,
+      "musicbrainzRecordingId": "f3151c04-a756-42aa-ad2a-5dbf7f5719b8"
     },
     "4T1iiabe7G0UjWQJCY6NE2": {
       "album": {
@@ -1671,7 +1709,7 @@
         }
       ],
       "artistsDisplay": "Radiohead",
-      "durationMs": 279634,
+      "durationMs": 281800,
       "id": "4T1iiabe7G0UjWQJCY6NE2",
       "image": {
         "height": 300,
@@ -1680,7 +1718,9 @@
       },
       "name": "Videotape",
       "ref": "spotify:track:4T1iiabe7G0UjWQJCY6NE2",
-      "trackNumber": 10
+      "trackNumber": 10,
+      "musicbrainzRecordingId": "8648fe94-bbdc-44a1-9de8-c4ced7913dc2",
+      "isrc": "GBSTK0700010"
     },
     "4V0x90QcMh4ZxwHzEWOdtK": {
       "addedAt": 1775365948000,
@@ -1690,13 +1730,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/5juOkIIy18sFw9L30syt1Z",
           "name": "Washed Out"
         }
       ],
       "artistsDisplay": "Washed Out",
-      "durationMs": 192080,
-      "externalUrl": "https://open.spotify.com/track/4V0x90QcMh4ZxwHzEWOdtK",
+      "durationMs": 195000,
       "id": "4V0x90QcMh4ZxwHzEWOdtK",
       "image": {
         "url": "/playwright-fixtures/art/6b145e1f6a32250d.jpg"
@@ -1704,7 +1742,8 @@
       "isrc": "USMEX0800099",
       "name": "Feel It All Around",
       "ref": "spotify:track:4V0x90QcMh4ZxwHzEWOdtK",
-      "trackNumber": 4
+      "trackNumber": 4,
+      "musicbrainzRecordingId": "77677918-c584-4a3a-a6e0-cbfbe6a1cf6a"
     },
     "4WJPxTsvWIdRZ9vMtqk7fj": {
       "album": {
@@ -1717,7 +1756,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 225572,
+      "durationMs": 226000,
       "id": "4WJPxTsvWIdRZ9vMtqk7fj",
       "image": {
         "height": 300,
@@ -1726,23 +1765,23 @@
       },
       "name": "Nomad",
       "ref": "spotify:track:4WJPxTsvWIdRZ9vMtqk7fj",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "0a90854e-6735-4242-89d7-5c33cf36cb01",
+      "isrc": "USA2P2416223"
     },
     "4WT3YEFYNeuML7XTaDgNeN": {
       "addedAt": 1777138210000,
       "album": {
         "id": "50nvPOvceq4QENvfPhSEoC",
-        "name": "No Way To Relax When You Are On Fire"
+        "name": "No Way to Relax When You Are on Fire"
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/4V30Q8ACPdJCcAmAYibfrH",
           "name": "Dora Jar"
         }
       ],
       "artistsDisplay": "Dora Jar",
       "durationMs": 161400,
-      "externalUrl": "https://open.spotify.com/track/4WT3YEFYNeuML7XTaDgNeN",
       "id": "4WT3YEFYNeuML7XTaDgNeN",
       "image": {
         "url": "/playwright-fixtures/art/be983a89ff057849.jpg"
@@ -1750,7 +1789,8 @@
       "isrc": "USUG12404031",
       "name": "Timelapse",
       "ref": "spotify:track:4WT3YEFYNeuML7XTaDgNeN",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "6c1f624f-7878-4b0d-a4a4-bb847fefd09a"
     },
     "4YxsHfixhpcJ7m79DjLUmw": {
       "album": {
@@ -1763,7 +1803,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 273289,
+      "durationMs": 273348,
       "id": "4YxsHfixhpcJ7m79DjLUmw",
       "image": {
         "height": 300,
@@ -1772,7 +1812,8 @@
       },
       "name": "Winterland",
       "ref": "spotify:track:4YxsHfixhpcJ7m79DjLUmw",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "ebc33281-e0b1-49ba-8ecf-936da9fb343b"
     },
     "4c6DqwAUGF2yDGZqWVGQfz": {
       "addedAt": 1740451140000,
@@ -1782,13 +1823,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/5iUnvXddCpOrbWKm7QMr6o",
           "name": "Vegyn"
         }
       ],
       "artistsDisplay": "Vegyn",
       "durationMs": 317835,
-      "externalUrl": "https://open.spotify.com/track/4c6DqwAUGF2yDGZqWVGQfz",
       "id": "4c6DqwAUGF2yDGZqWVGQfz",
       "image": {
         "url": "/playwright-fixtures/art/df0cafaea9ebf64b.jpg"
@@ -1796,7 +1835,8 @@
       "isrc": "GB5952300278",
       "name": "Makeshift Tourniquet",
       "ref": "spotify:track:4c6DqwAUGF2yDGZqWVGQfz",
-      "trackNumber": 3
+      "trackNumber": 3,
+      "musicbrainzRecordingId": "b39ba5ab-f5d2-4040-8c5e-67246874ce3b"
     },
     "4iZxeyibg6w4EFCOoAQ6Eh": {
       "album": {
@@ -1809,7 +1849,7 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 191706,
+      "durationMs": 191000,
       "id": "4iZxeyibg6w4EFCOoAQ6Eh",
       "image": {
         "height": 300,
@@ -1818,7 +1858,9 @@
       },
       "name": "What You Know",
       "ref": "spotify:track:4iZxeyibg6w4EFCOoAQ6Eh",
-      "trackNumber": 8
+      "trackNumber": 8,
+      "musicbrainzRecordingId": "cadde50b-8c42-4a16-af00-185fcc3827f4",
+      "isrc": "FRU700900116"
     },
     "4oXg7xT4ksBxHTx8PcmSXw": {
       "album": {
@@ -1831,7 +1873,7 @@
         }
       ],
       "artistsDisplay": "Radiohead",
-      "durationMs": 237293,
+      "durationMs": 238120,
       "id": "4oXg7xT4ksBxHTx8PcmSXw",
       "image": {
         "height": 300,
@@ -1840,7 +1882,9 @@
       },
       "name": "15 Step",
       "ref": "spotify:track:4oXg7xT4ksBxHTx8PcmSXw",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "faea2aa0-80a9-41be-9b1e-3b994f4f76ac",
+      "isrc": "GBSTK0700001"
     },
     "4pWIwnnqx8k01fuF95UMIg": {
       "album": {
@@ -1862,7 +1906,9 @@
       },
       "name": "Bodysnatchers",
       "ref": "spotify:track:4pWIwnnqx8k01fuF95UMIg",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "94a1d84a-66ce-4fc9-88a5-c46263c54d9a",
+      "isrc": "GBSTK0700002"
     },
     "4tf04WrZTy60CawyvueIdK": {
       "addedAt": 1777182453000,
@@ -1872,13 +1918,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/35l9BRT7MXmM8bv2WDQiyB",
           "name": "beabadoobee"
         }
       ],
       "artistsDisplay": "beabadoobee",
       "durationMs": 158293,
-      "externalUrl": "https://open.spotify.com/track/4tf04WrZTy60CawyvueIdK",
       "id": "4tf04WrZTy60CawyvueIdK",
       "image": {
         "url": "/playwright-fixtures/art/67efbee0e6d7cc0c.jpg"
@@ -1886,7 +1930,8 @@
       "isrc": "GBK3W2202095",
       "name": "Talk",
       "ref": "spotify:track:4tf04WrZTy60CawyvueIdK",
-      "trackNumber": 8
+      "trackNumber": 8,
+      "musicbrainzRecordingId": "a81dfe54-1ff4-4862-bb96-034843b58da2"
     },
     "4wajJ1o7jWIg62YqpkHC7S": {
       "album": {
@@ -1906,9 +1951,11 @@
         "url": "/playwright-fixtures/art/95111e33fa5b7e2a.jpg",
         "width": 300
       },
-      "name": "Weird Fishes / Arpeggi",
+      "name": "Weird Fishes/Arpeggi",
       "ref": "spotify:track:4wajJ1o7jWIg62YqpkHC7S",
-      "trackNumber": 4
+      "trackNumber": 4,
+      "musicbrainzRecordingId": "f74b48a6-5a60-4b5a-864d-3ecb7e983c31",
+      "isrc": "GBSTK0700004"
     },
     "5K10oTBp9GEcLAQ2TC8wsf": {
       "addedAt": 1775365948000,
@@ -1918,13 +1965,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/0KydPQPUUoTNhmiHKOg5Er",
           "name": "Neon Indian"
         }
       ],
       "artistsDisplay": "Neon Indian",
-      "durationMs": 264000,
-      "externalUrl": "https://open.spotify.com/track/5K10oTBp9GEcLAQ2TC8wsf",
+      "durationMs": 266000,
       "id": "5K10oTBp9GEcLAQ2TC8wsf",
       "image": {
         "url": "/playwright-fixtures/art/4a97a1945617cdec.jpg"
@@ -1932,7 +1977,8 @@
       "isrc": "USQE91100051",
       "name": "Polish Girl",
       "ref": "spotify:track:5K10oTBp9GEcLAQ2TC8wsf",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "66dca858-cd4f-45f2-8dea-3a0e020f1fd7"
     },
     "5PtEpuVX03k9bOUwilL5EO": {
       "addedAt": 1775365948000,
@@ -1942,21 +1988,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/0oeUpvxWsC8bWS6SnpU8b9",
-          "name": "The Naked And Famous"
+          "name": "The Naked and Famous"
         }
       ],
-      "artistsDisplay": "The Naked And Famous",
-      "durationMs": 238133,
-      "externalUrl": "https://open.spotify.com/track/5PtEpuVX03k9bOUwilL5EO",
+      "artistsDisplay": "The Naked and Famous",
+      "durationMs": 238000,
       "id": "5PtEpuVX03k9bOUwilL5EO",
       "image": {
         "url": "/playwright-fixtures/art/3619528df1ed6f0c.jpg"
       },
-      "isrc": "NZNK11000002",
-      "name": "Punching In A Dream",
+      "isrc": "GBUM71029439",
+      "name": "Punching in a Dream",
       "ref": "spotify:track:5PtEpuVX03k9bOUwilL5EO",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "1f3a786e-8ab0-49e7-b7e0-f82393b58d0d"
     },
     "5Qv2Nby1xTr9pQyjkrc94J": {
       "album": {
@@ -1978,7 +2023,9 @@
       },
       "name": "All I Need",
       "ref": "spotify:track:5Qv2Nby1xTr9pQyjkrc94J",
-      "trackNumber": 5
+      "trackNumber": 5,
+      "musicbrainzRecordingId": "72c6b4d3-71a8-4c70-bf50-da11c0149089",
+      "isrc": "GBSTK0700005"
     },
     "5eqzYDycYdtxv3kM5RZrjr": {
       "addedAt": 1313508565000,
@@ -1988,13 +2035,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2sJ5Iicthbc9d8Sl1dpeSB",
           "name": "Denison Witmer"
         }
       ],
       "artistsDisplay": "Denison Witmer",
-      "durationMs": 157280,
-      "externalUrl": "https://open.spotify.com/track/5eqzYDycYdtxv3kM5RZrjr",
+      "durationMs": 157333,
       "id": "5eqzYDycYdtxv3kM5RZrjr",
       "image": {
         "url": "/playwright-fixtures/art/30031ca6f53efd96.jpg"
@@ -2002,7 +2047,8 @@
       "isrc": "USA970205007",
       "name": "Do I Really Have To?",
       "ref": "spotify:track:5eqzYDycYdtxv3kM5RZrjr",
-      "trackNumber": 7
+      "trackNumber": 7,
+      "musicbrainzRecordingId": "8b8d2bbc-2935-4a04-98b3-9df3782e951d"
     },
     "5s25dl6bXuRn6nyGJMgwe5": {
       "album": {
@@ -2015,7 +2061,7 @@
         }
       ],
       "artistsDisplay": "Andy Timmons",
-      "durationMs": 446927,
+      "durationMs": 446984,
       "id": "5s25dl6bXuRn6nyGJMgwe5",
       "image": {
         "height": 300,
@@ -2024,7 +2070,8 @@
       },
       "name": "Theme from a Perfect World",
       "ref": "spotify:track:5s25dl6bXuRn6nyGJMgwe5",
-      "trackNumber": 3
+      "trackNumber": 3,
+      "musicbrainzRecordingId": "70fb672d-f142-40a9-a537-dcbd416b8a29"
     },
     "5teWpAL00TMLDXMC7d2rK2": {
       "album": {
@@ -2037,7 +2084,7 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 210733,
+      "durationMs": 211000,
       "id": "5teWpAL00TMLDXMC7d2rK2",
       "image": {
         "height": 300,
@@ -2046,7 +2093,9 @@
       },
       "name": "This Is the Life",
       "ref": "spotify:track:5teWpAL00TMLDXMC7d2rK2",
-      "trackNumber": 5
+      "trackNumber": 4,
+      "musicbrainzRecordingId": "670efbb3-04b6-4a8d-a528-1c5390fb1ee4",
+      "isrc": "FRU700900102"
     },
     "5xJc58mBWz68WhwU2n5seR": {
       "addedAt": 1729566387000,
@@ -2056,21 +2105,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/4Z8W4fKeB5YxbusRsdQVPb",
           "name": "Radiohead"
         }
       ],
       "artistsDisplay": "Radiohead",
-      "durationMs": 276693,
-      "externalUrl": "https://open.spotify.com/track/5xJc58mBWz68WhwU2n5seR",
+      "durationMs": 274706,
       "id": "5xJc58mBWz68WhwU2n5seR",
       "image": {
         "url": "/playwright-fixtures/art/37c6c8be9bf6d1eb.jpg"
       },
       "isrc": "GBAYE0001587",
-      "name": "Life In a Glasshouse",
+      "name": "Life in a Glasshouse",
       "ref": "spotify:track:5xJc58mBWz68WhwU2n5seR",
-      "trackNumber": 11
+      "trackNumber": 11,
+      "musicbrainzRecordingId": "43e7eafd-ae66-4e0d-9e07-106e1cf10408"
     },
     "61a3jJKnYaUCAQDr07W8LH": {
       "album": {
@@ -2083,7 +2131,7 @@
         }
       ],
       "artistsDisplay": "Washed Out",
-      "durationMs": 208506,
+      "durationMs": 209000,
       "id": "61a3jJKnYaUCAQDr07W8LH",
       "image": {
         "height": 300,
@@ -2092,7 +2140,9 @@
       },
       "name": "Hold Out",
       "ref": "spotify:track:61a3jJKnYaUCAQDr07W8LH",
-      "trackNumber": 3
+      "trackNumber": 3,
+      "musicbrainzRecordingId": "598a81b2-5aef-48a9-bc36-bc15215be82b",
+      "isrc": "USMEX0800098"
     },
     "6EieVa9qUyLRo7aGUL6852": {
       "addedAt": 1740451140000,
@@ -2102,13 +2152,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/4ZWvN9FEfdTea1SEHjpTNi",
           "name": "Pinback"
         }
       ],
       "artistsDisplay": "Pinback",
-      "durationMs": 337920,
-      "externalUrl": "https://open.spotify.com/track/6EieVa9qUyLRo7aGUL6852",
+      "durationMs": 338066,
       "id": "6EieVa9qUyLRo7aGUL6852",
       "image": {
         "url": "/playwright-fixtures/art/1884b33c1a17a97e.jpg"
@@ -2116,7 +2164,8 @@
       "isrc": "US39Z0400710",
       "name": "Montaigne",
       "ref": "spotify:track:6EieVa9qUyLRo7aGUL6852",
-      "trackNumber": 10
+      "trackNumber": 10,
+      "musicbrainzRecordingId": "0d183dd5-7e91-4184-b5e4-26b5f48c531f"
     },
     "6FcDxtnGfsYHOcGkXN2OIG": {
       "album": {
@@ -2129,7 +2178,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 205263,
+      "durationMs": 205000,
       "id": "6FcDxtnGfsYHOcGkXN2OIG",
       "image": {
         "height": 300,
@@ -2138,7 +2187,9 @@
       },
       "name": "Add Up My Love",
       "ref": "spotify:track:6FcDxtnGfsYHOcGkXN2OIG",
-      "trackNumber": 8
+      "trackNumber": 8,
+      "musicbrainzRecordingId": "1c6e21a9-f90b-4bd8-8b75-a397e05f347b",
+      "isrc": "USA2P2416230"
     },
     "6HRWnBa2iwVWqbrKuVD565": {
       "addedAt": 1729622987000,
@@ -2148,13 +2199,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2xvtxDNInKDV4AvGmjw6d1",
           "name": "Bladee"
         }
       ],
       "artistsDisplay": "Bladee",
-      "durationMs": 100137,
-      "externalUrl": "https://open.spotify.com/track/6HRWnBa2iwVWqbrKuVD565",
+      "durationMs": 100000,
       "id": "6HRWnBa2iwVWqbrKuVD565",
       "image": {
         "url": "/playwright-fixtures/art/2979ae2ef3be1ff7.jpg"
@@ -2162,7 +2211,8 @@
       "isrc": "SE5AJ1900771",
       "name": "Birdbath",
       "ref": "spotify:track:6HRWnBa2iwVWqbrKuVD565",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "571e5c85-1cf0-444e-bef3-2db4c3f16174"
     },
     "6IM45SqAURH6PrvziDs1RQ": {
       "album": {
@@ -2175,40 +2225,41 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 286093,
+      "durationMs": 286000,
       "id": "6IM45SqAURH6PrvziDs1RQ",
       "image": {
         "height": 300,
         "url": "/playwright-fixtures/art/33dae541415fc8a2.jpg",
         "width": 300
       },
-      "name": "Why Won't They Talk To Me?",
+      "name": "Why Won’t They Talk to Me?",
       "ref": "spotify:track:6IM45SqAURH6PrvziDs1RQ",
-      "trackNumber": 6
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "974f0d0a-a1f4-4b7b-8413-f87e0106947b",
+      "isrc": "AUUM71200492"
     },
     "6N0b6jlahlvHsV5MyZd0f8": {
       "addedAt": 1740451140000,
       "album": {
         "id": "1ifU9X3dO0jDTLwzghijsM",
-        "name": "Valentine's Day Freestyle '25"
+        "name": "Valentine’s Day Freestyle ’25"
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/6yJ6QQ3Y5l0s0tn7b0arrO",
           "name": "JPEGMAFIA"
         }
       ],
       "artistsDisplay": "JPEGMAFIA",
       "durationMs": 209732,
-      "externalUrl": "https://open.spotify.com/track/6N0b6jlahlvHsV5MyZd0f8",
       "id": "6N0b6jlahlvHsV5MyZd0f8",
       "image": {
         "url": "/playwright-fixtures/art/3fd71ebc9b9baa26.jpg"
       },
       "isrc": "QM4TX2552642",
-      "name": "Valentine's Day Freestyle '25",
+      "name": "Valentine’s Day Freestyle ’25",
       "ref": "spotify:track:6N0b6jlahlvHsV5MyZd0f8",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "51cc1556-5d20-481e-94d8-24ff1dbf2a56"
     },
     "6QlSPjiXHc1XwGKeEls6Gh": {
       "album": {
@@ -2221,7 +2272,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 229853,
+      "durationMs": 230000,
       "id": "6QlSPjiXHc1XwGKeEls6Gh",
       "image": {
         "height": 300,
@@ -2230,7 +2281,9 @@
       },
       "name": "Echo",
       "ref": "spotify:track:6QlSPjiXHc1XwGKeEls6Gh",
-      "trackNumber": 9
+      "trackNumber": 9,
+      "musicbrainzRecordingId": "f2f031af-8b44-4572-b141-c281c4f5bf0f",
+      "isrc": "USA2P2416231"
     },
     "6VJPSCUYdhoUce8ysd1KgM": {
       "addedAt": 1313508568000,
@@ -2240,21 +2293,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2sJ5Iicthbc9d8Sl1dpeSB",
           "name": "Denison Witmer"
         }
       ],
       "artistsDisplay": "Denison Witmer",
-      "durationMs": 207333,
-      "externalUrl": "https://open.spotify.com/track/6VJPSCUYdhoUce8ysd1KgM",
+      "durationMs": 207360,
       "id": "6VJPSCUYdhoUce8ysd1KgM",
       "image": {
         "url": "/playwright-fixtures/art/30031ca6f53efd96.jpg"
       },
       "isrc": "USA970205001",
-      "name": "Sets Of Keys",
+      "name": "Sets of Keys",
       "ref": "spotify:track:6VJPSCUYdhoUce8ysd1KgM",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "c149df95-d167-45e1-83ee-6f4c6a97e4b6"
     },
     "6W7rf0mCRfcvz5RpRdwLfm": {
       "album": {
@@ -2267,7 +2319,7 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 177426,
+      "durationMs": 177000,
       "id": "6W7rf0mCRfcvz5RpRdwLfm",
       "image": {
         "height": 300,
@@ -2276,7 +2328,9 @@
       },
       "name": "I Can Talk",
       "ref": "spotify:track:6W7rf0mCRfcvz5RpRdwLfm",
-      "trackNumber": 7
+      "trackNumber": 6,
+      "musicbrainzRecordingId": "7797a57b-b7af-4b9c-8a28-be53d5789857",
+      "isrc": "FRU700900083"
     },
     "6X1yyl75llXExLdfAmStrw": {
       "album": {
@@ -2289,7 +2343,7 @@
         }
       ],
       "artistsDisplay": "Two Door Cinema Club",
-      "durationMs": 203960,
+      "durationMs": 204000,
       "id": "6X1yyl75llXExLdfAmStrw",
       "image": {
         "height": 300,
@@ -2298,7 +2352,9 @@
       },
       "name": "Come Back Home",
       "ref": "spotify:track:6X1yyl75llXExLdfAmStrw",
-      "trackNumber": 2
+      "trackNumber": 2,
+      "musicbrainzRecordingId": "d0a480fc-8a2b-490b-bef2-d63c6e81560e",
+      "isrc": "FRU700900113"
     },
     "6ewQE1dNPv9qqlnB1CxrvM": {
       "album": {
@@ -2311,7 +2367,7 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 271880,
+      "durationMs": 271000,
       "id": "6ewQE1dNPv9qqlnB1CxrvM",
       "image": {
         "height": 300,
@@ -2320,7 +2376,9 @@
       },
       "name": "Mind Mischief",
       "ref": "spotify:track:6ewQE1dNPv9qqlnB1CxrvM",
-      "trackNumber": 4
+      "trackNumber": 4,
+      "musicbrainzRecordingId": "a282bde7-10fb-4ef4-983d-067a9ae8be4a",
+      "isrc": "AUUM71200490"
     },
     "6i9S6ehN5CvmUfJKtiK47m": {
       "addedAt": 1740451140000,
@@ -2330,13 +2388,11 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/7hkaLWxN3ZmMVTn1qEpPdM",
-          "name": "Joeyy"
+          "name": "joeyy"
         }
       ],
-      "artistsDisplay": "Joeyy",
-      "durationMs": 92150,
-      "externalUrl": "https://open.spotify.com/track/6i9S6ehN5CvmUfJKtiK47m",
+      "artistsDisplay": "joeyy",
+      "durationMs": 92000,
       "id": "6i9S6ehN5CvmUfJKtiK47m",
       "image": {
         "url": "/playwright-fixtures/art/325b366937f8e572.jpg"
@@ -2344,7 +2400,8 @@
       "isrc": "QZZ4J2402035",
       "name": "Frunk",
       "ref": "spotify:track:6i9S6ehN5CvmUfJKtiK47m",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "1236a991-29c4-4b84-a21d-974c7509b2bc"
     },
     "6oFBHDOIyA01QkiEWAJcYS": {
       "album": {
@@ -2357,7 +2414,7 @@
         }
       ],
       "artistsDisplay": "Washed Out",
-      "durationMs": 180346,
+      "durationMs": 181000,
       "id": "6oFBHDOIyA01QkiEWAJcYS",
       "image": {
         "height": 300,
@@ -2366,7 +2423,9 @@
       },
       "name": "Get Up",
       "ref": "spotify:track:6oFBHDOIyA01QkiEWAJcYS",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "cd676544-664a-4bb5-bc47-ee92c5ecdfa3",
+      "isrc": "USMEX0800096"
     },
     "6qZjm61s6u8Ead9sWxCDro": {
       "album": {
@@ -2379,7 +2438,7 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 211226,
+      "durationMs": 211000,
       "id": "6qZjm61s6u8Ead9sWxCDro",
       "image": {
         "height": 300,
@@ -2388,7 +2447,9 @@
       },
       "name": "Elephant",
       "ref": "spotify:track:6qZjm61s6u8Ead9sWxCDro",
-      "trackNumber": 9
+      "trackNumber": 9,
+      "musicbrainzRecordingId": "920be16d-e040-433d-b941-39bef05543b0",
+      "isrc": "AUUM71200495"
     },
     "6ybViy2qrO9sIi41EgRJgx": {
       "addedAt": 1689361194000,
@@ -2398,21 +2459,20 @@
       },
       "artists": [
         {
-          "externalUrl": "https://open.spotify.com/artist/2Kx7MNY7cI1ENniW7vT30N",
           "name": "Norah Jones"
         }
       ],
       "artistsDisplay": "Norah Jones",
-      "durationMs": 186146,
-      "externalUrl": "https://open.spotify.com/track/6ybViy2qrO9sIi41EgRJgx",
+      "durationMs": 188186,
       "id": "6ybViy2qrO9sIi41EgRJgx",
       "image": {
         "url": "/playwright-fixtures/art/4f2a49e30c7c94e5.jpg"
       },
       "isrc": "USBN20100529",
-      "name": "Don't Know Why",
+      "name": "Don’t Know Why",
       "ref": "spotify:track:6ybViy2qrO9sIi41EgRJgx",
-      "trackNumber": 1
+      "trackNumber": 1,
+      "musicbrainzRecordingId": "727ab502-2691-4fbd-b9da-17e898844eff"
     },
     "7Jk2pg4g0c5rz5AfkEGMRp": {
       "album": {
@@ -2425,16 +2485,18 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 320293,
+      "durationMs": 320000,
       "id": "7Jk2pg4g0c5rz5AfkEGMRp",
       "image": {
         "height": 300,
         "url": "/playwright-fixtures/art/33dae541415fc8a2.jpg",
         "width": 300
       },
-      "name": "Sun's Coming Up",
+      "name": "Sun’s Coming Up",
       "ref": "spotify:track:7Jk2pg4g0c5rz5AfkEGMRp",
-      "trackNumber": 12
+      "trackNumber": 12,
+      "musicbrainzRecordingId": "2c8412f0-9353-48a2-aedb-1ad8dac9498f",
+      "isrc": "AUUM71200498"
     },
     "7cFwopK7QTOgaEwF9JgipA": {
       "album": {
@@ -2447,7 +2509,7 @@
         }
       ],
       "artistsDisplay": "Clairo",
-      "durationMs": 227409,
+      "durationMs": 227000,
       "id": "7cFwopK7QTOgaEwF9JgipA",
       "image": {
         "height": 300,
@@ -2456,7 +2518,9 @@
       },
       "name": "Second Nature",
       "ref": "spotify:track:7cFwopK7QTOgaEwF9JgipA",
-      "trackNumber": 3
+      "trackNumber": 3,
+      "musicbrainzRecordingId": "0280ccfd-b3a7-46b1-a4a6-18aa1d340c51",
+      "isrc": "USA2P2416225"
     },
     "7qU7vhCPKhkDiJYGoboISc": {
       "album": {
@@ -2469,7 +2533,7 @@
         }
       ],
       "artistsDisplay": "Tame Impala",
-      "durationMs": 356946,
+      "durationMs": 356000,
       "id": "7qU7vhCPKhkDiJYGoboISc",
       "image": {
         "height": 300,
@@ -2478,7 +2542,9 @@
       },
       "name": "Apocalypse Dreams",
       "ref": "spotify:track:7qU7vhCPKhkDiJYGoboISc",
-      "trackNumber": 3
+      "trackNumber": 3,
+      "musicbrainzRecordingId": "5b83bc77-5bf8-4abc-a5bb-9a3421b60b27",
+      "isrc": "AUUM71200489"
     }
   },
   "user": {
