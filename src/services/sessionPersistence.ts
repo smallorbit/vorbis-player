@@ -184,7 +184,7 @@ export function clearSession(): void {
 }
 
 /** True when the saved session references `provider` content in its selection or queue. */
-export function sessionContainsProvider(session: SessionSnapshot, provider: ProviderId): boolean {
+function sessionContainsProvider(session: SessionSnapshot, provider: ProviderId): boolean {
   const { selection } = session;
   if (selection.type === 'collection' && selection.ref.provider === provider) return true;
   if (selection.type === 'liked' && selection.provider === provider) return true;
