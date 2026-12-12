@@ -19,7 +19,10 @@ export interface PlaylistInfo {
   name: string;
   description: string | null;
   images: SpotifyImage[];
-  tracks: { total: number } | null;
+  /** Track count; Spotify renamed `tracks` to `items` in February 2026. */
+  items?: { total: number } | null;
+  /** @deprecated returned only to apps created before February 2026. */
+  tracks?: { total: number } | null;
   owner: { display_name: string } | null;
   snapshot_id?: string; // Spotify revision identifier for change detection
 }
