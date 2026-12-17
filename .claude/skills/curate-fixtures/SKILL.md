@@ -5,6 +5,12 @@ description: Curate and regenerate the committed Spotify/Dropbox Playwright snap
 
 # Curating Playwright fixtures
 
+> **Spotify: don't capture from an AI session.** Spotify's Developer Terms (IV.4)
+> forbid putting Spotify Content into AI tools, so an assistant must not run
+> `snapshot:spotify` or read its output. The committed `spotify-snapshot.json` uses
+> MusicBrainz metadata, Cover Art Archive images and made-up ids instead. The steps
+> below apply to Dropbox; see "Spotify data and AI tools" in `CLAUDE.md`.
+
 Vorbis Player's Playwright tests run against committed JSON snapshots of a real
 Spotify/Dropbox library. Because each user's library is different, you curate which
 playlists/albums get captured before generating the snapshot.

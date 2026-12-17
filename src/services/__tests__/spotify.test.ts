@@ -286,18 +286,20 @@ describe('Spotify API', () => {
       expect(await p3).toBe(true);
       expect(global.fetch).toHaveBeenCalledTimes(1);
       const url = defined(defined(vi.mocked(global.fetch).mock.calls[0])[0]);
-      expect(String(url)).toContain('ids=track-a,track-b,track-c');
+      expect(String(url)).toBe(
+        'https://api.spotify.com/v1/me/library/contains?uris=spotify%3Atrack%3Atrack-a,spotify%3Atrack%3Atrack-b,spotify%3Atrack%3Atrack-c',
+      );
       vi.useRealTimers();
     });
 
-    it('checkTrackSaved splits >50 ids into sequential chunks with inter-chunk delay', async () => {
+    it('checkTrackSaved splits >40 ids into sequential chunks with inter-chunk delay', async () => {
       // #given
       vi.useFakeTimers();
       const mod = await freshSpotify();
 
       const ids = Array.from({ length: 60 }, (_, i) => `track-${i}`);
-      mockFetchResponse(Array(50).fill(false));
-      mockFetchResponse(Array(10).fill(true));
+      mockFetchResponse(Array(40).fill(false));
+      mockFetchResponse(Array(20).fill(true));
 
       // #when
       const promises = ids.map((id) => mod.checkTrackSaved(id));
@@ -306,8 +308,8 @@ describe('Spotify API', () => {
 
       // #then
       expect(global.fetch).toHaveBeenCalledTimes(2);
-      expect(results.slice(0, 50).every((r) => r === false)).toBe(true);
-      expect(results.slice(50).every((r) => r === true)).toBe(true);
+      expect(results.slice(0, 40).every((r) => r === false)).toBe(true);
+      expect(results.slice(40).every((r) => r === true)).toBe(true);
       vi.useRealTimers();
     });
 
@@ -321,10 +323,9 @@ describe('Spotify API', () => {
 
       // #then
       const [url, options] = defined(vi.mocked(global.fetch).mock.calls[0]);
-      expect(url).toBe('https://api.spotify.com/v1/me/tracks');
+      expect(url).toBe('https://api.spotify.com/v1/me/library?uris=spotify%3Atrack%3Atrack-456');
       expect(options?.method).toBe('PUT');
-      const body = JSON.parse(options?.body as string);
-      expect(body.ids).toEqual(['track-456']);
+      expect(options?.body).toBeUndefined();
     });
 
     it('saveTrack removes the IndexedDB liked-songs track list', async () => {
@@ -352,7 +353,7 @@ describe('Spotify API', () => {
 
       // #then
       const [url, options] = defined(vi.mocked(global.fetch).mock.calls[0]);
-      expect(url).toBe('https://api.spotify.com/v1/me/tracks');
+      expect(url).toBe('https://api.spotify.com/v1/me/library?uris=spotify%3Atrack%3Atrack-789');
       expect(options?.method).toBe('DELETE');
     });
 
@@ -556,6 +557,119 @@ describe('Spotify API', () => {
       // #then
       expect(defined(tracks[0]).artistsData).toEqual([
         { name: 'Artist One', url: 'https://open.spotify.com/artist/a1' },
+      ]);
+    });
+  });
+  describe('February 2026 endpoints', () => {
+    it('getPlaylistTracks reads /items and the new item field', async () => {
+      // #given
+      const mod = await freshSpotify();
+      mockFetchResponse({
+        items: [
+          {
+            item: {
+              id: 'new-shape',
+              name: 'New Shape',
+              type: 'track',
+              artists: [{ name: 'Artist' }],
+              album: { name: 'Album', images: [] },
+              duration_ms: 1000,
+              uri: 'spotify:track:new-shape',
+            },
+          },
+        ],
+        next: null,
+      });
+
+      // #when
+      const tracks = await mod.getPlaylistTracks('pl-items');
+
+      // #then
+      expect(vi.mocked(global.fetch).mock.calls[0]?.[0]).toBe(
+        'https://api.spotify.com/v1/playlists/pl-items/items?limit=50',
+      );
+      expect(tracks.map((t) => t.name)).toEqual(['New Shape']);
+    });
+
+    it('getAllUserPlaylists counts tracks from items.total, falling back to tracks.total', async () => {
+      // #given
+      const mod = await freshSpotify();
+      mockFetchResponse({
+        items: [
+          { id: 'p1', name: 'New', images: [], owner: { display_name: 'me' }, items: { total: 7 } },
+          { id: 'p2', name: 'Old', images: [], owner: { display_name: 'me' }, tracks: { total: 3 } },
+        ],
+        next: null,
+      });
+
+      // #when
+      const playlists = await mod.getAllUserPlaylists();
+
+      // #then
+      expect(playlists.map((p) => p.trackCount)).toEqual([7, 3]);
+    });
+
+    it('createPlaylist posts to /me/playlists without looking up the user id', async () => {
+      // #given
+      const mod = await freshSpotify();
+      mockFetchResponse({ id: 'new-pl', uri: 'spotify:playlist:new-pl', external_urls: { spotify: 'https://example.test/pl' } }, 201);
+
+      // #when
+      const created = await mod.createPlaylist('Mix', { description: 'd', isPublic: true });
+
+      // #then
+      expect(created.id).toBe('new-pl');
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+      const [url, init] = vi.mocked(global.fetch).mock.calls[0] ?? [];
+      expect(url).toBe('https://api.spotify.com/v1/me/playlists');
+      expect(init?.method).toBe('POST');
+      expect(JSON.parse(String(init?.body))).toEqual({ name: 'Mix', public: true, description: 'd' });
+    });
+
+    it('addTracksToPlaylist posts to /playlists/{id}/items', async () => {
+      // #given
+      const mod = await freshSpotify();
+      mockFetchResponse({ snapshot_id: 's1' }, 201);
+
+      // #when
+      await mod.addTracksToPlaylist('pl-1', ['spotify:track:a']);
+
+      // #then
+      expect(vi.mocked(global.fetch).mock.calls[0]?.[0]).toBe(
+        'https://api.spotify.com/v1/playlists/pl-1/items',
+      );
+    });
+
+    it('checkAlbumSaved uses /me/library/contains with an album URI', async () => {
+      // #given
+      const mod = await freshSpotify();
+      mockFetchResponse([true]);
+
+      // #when
+      const saved = await mod.checkAlbumSaved('alb-1');
+
+      // #then
+      expect(saved).toBe(true);
+      expect(vi.mocked(global.fetch).mock.calls[0]?.[0]).toBe(
+        'https://api.spotify.com/v1/me/library/contains?uris=spotify%3Aalbum%3Aalb-1',
+      );
+    });
+
+    it('saveAlbum and unsaveAlbum use /me/library with no body', async () => {
+      // #given
+      const mod = await freshSpotify();
+      mockFetchResponse(null);
+      mockFetchResponse(null);
+
+      // #when
+      await mod.saveAlbum('alb-2');
+      await mod.unsaveAlbum('alb-2');
+
+      // #then
+      const calls = vi.mocked(global.fetch).mock.calls;
+      expect(calls.map(([url, init]) => [url, init?.method, init?.body])).toEqual([
+        ['https://api.spotify.com/v1/me/library?uris=spotify%3Aalbum%3Aalb-2', 'PUT', undefined],
+        ['https://api.spotify.com/v1/me/library?uris=spotify%3Aalbum%3Aalb-2', 'DELETE', undefined],
       ]);
     });
   });

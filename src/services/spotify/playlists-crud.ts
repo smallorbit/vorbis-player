@@ -32,10 +32,9 @@ export async function createPlaylist(
   options?: { description?: string; isPublic?: boolean },
 ): Promise<{ id: string; uri: string; url: string }> {
   const token = await spotifyAuth.ensureValidToken();
-  const userId = await getCurrentUserId();
 
   const data = await spotifyApiRequest<SpotifyPlaylistResponse>(
-    `https://api.spotify.com/v1/users/${encodeURIComponent(userId)}/playlists`,
+    'https://api.spotify.com/v1/me/playlists',
     token,
     {
       method: 'POST',
@@ -63,7 +62,7 @@ export async function addTracksToPlaylist(
   for (let i = 0; i < uris.length; i += BATCH_SIZE) {
     const batch = uris.slice(i, i + BATCH_SIZE);
     await spotifyApiRequest<{ snapshot_id: string }>(
-      `https://api.spotify.com/v1/playlists/${encodeURIComponent(playlistId)}/tracks`,
+      `https://api.spotify.com/v1/playlists/${encodeURIComponent(playlistId)}/items`,
       token,
       {
         method: 'POST',

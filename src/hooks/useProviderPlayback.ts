@@ -1,7 +1,8 @@
 import { useCallback, useEffect } from 'react';
 import type { ProviderId } from '@/types/domain';
 import { providerRegistry } from '@/providers/registry';
-import { AuthExpiredError, UnavailableTrackError } from '@/providers/errors';
+import { toast } from 'sonner';
+import { AuthExpiredError, QuotaExceededError, UnavailableTrackError } from '@/providers/errors';
 import { playbackStore } from '@/stores/playbackStore';
 import { queueStore } from '@/stores/queueStore';
 import { useNewestWins } from '@/hooks/useNewestWins';
@@ -10,6 +11,8 @@ import { logCaughtError } from '@/utils/logCaughtError';
 import { SKIP_ON_ERROR_DELAY_MS } from '@/constants/timing';
 import { PROVIDER_RECONNECTED_EVENT, onAppEvent } from '@/constants/events';
 import { loadSession } from '@/services/sessionPersistence';
+
+const QUOTA_TOAST_ID = 'provider-quota-toast';
 
 interface UseProviderPlaybackProps {
   onAuthExpired?: ((providerId: ProviderId) => void) | undefined;
@@ -140,6 +143,15 @@ export const useProviderPlayback = ({
 
       if (isSuperseded()) {
         logCaughtError(`useProviderPlayback.playTrack.superseded.${trackProvider}`, error);
+        return;
+      }
+
+      // Skipping ahead would send one doomed request per remaining track.
+      if (error instanceof QuotaExceededError) {
+        const retryTime = new Date(error.retryAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        toast(`${descriptor.name} isn't accepting requests right now. Try again after ${retryTime}.`, {
+          id: QUOTA_TOAST_ID,
+        });
         return;
       }
 
