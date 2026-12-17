@@ -1,7 +1,11 @@
 import type { PaginatedResponse } from './types';
-import { SPOTIFY_RATE_LIMIT_WAIT_S } from '@/constants/spotify';
+import { SPOTIFY_QUOTA_WAIT_S, SPOTIFY_RATE_LIMIT_WAIT_S } from '@/constants/spotify';
 import { spotifyAuth } from './auth';
 import { AuthExpiredError } from '@/types/providerErrors';
+import { STORAGE_KEYS } from '@/constants/storage';
+import { parseSpotifyApiErrorBody } from '@/utils/spotifyApiErrorBody';
+import { readLocalStorageRaw, writeLocalStorageRaw } from '@/utils/persistedStorage';
+import { logCaughtError } from '@/utils/logCaughtError';
 
 /**
  * Structured error thrown for any non-OK Spotify Web API response.
@@ -18,6 +22,21 @@ export class SpotifyApiError extends Error {
     this.name = 'SpotifyApiError';
     this.status = status;
     this.statusText = statusText;
+  }
+}
+
+/**
+ * Thrown when Spotify reports the developer account's shared quota is used up
+ * (a 429 whose body has `reason: "QUOTA_EXCEEDED"`), and for every request
+ * until `retryAt`. Spotify asks apps not to retry these automatically, so
+ * requests fail fast instead of waiting out the window.
+ */
+export class SpotifyQuotaExceededError extends SpotifyApiError {
+  readonly retryAt: number;
+  constructor(retryAt: number) {
+    super(429, 'Too Many Requests', 'Spotify API quota exceeded');
+    this.name = 'SpotifyQuotaExceededError';
+    this.retryAt = retryAt;
   }
 }
 
@@ -42,18 +61,99 @@ function getInflightKey(url: string, method: string): string {
  */
 let rateLimitedUntil = 0;
 
+/**
+ * Quota state: no requests are sent until this timestamp passes. Persisted so a
+ * reload doesn't resend the library loads against a quota that is still used up.
+ */
+let quotaExceededUntil = readPersistedQuotaUntil();
+
+function readPersistedQuotaUntil(): number {
+  const until = Number(readLocalStorageRaw(STORAGE_KEYS.SPOTIFY_QUOTA_UNTIL));
+  return Number.isFinite(until) && until > Date.now() ? until : 0;
+}
+
+function retryAfterMs(response: Response, fallbackS: number): number {
+  const seconds = parseInt(response.headers.get('Retry-After') ?? '', 10);
+  return (isNaN(seconds) ? fallbackS : Math.max(seconds, 1)) * 1000;
+}
+
+/**
+ * Records that the account's quota is used up, so no request is sent until
+ * Retry-After has passed, and returns the error to throw.
+ */
+export function markQuotaExceeded(retryAfterHeader: string | null): SpotifyQuotaExceededError {
+  const seconds = parseInt(retryAfterHeader ?? '', 10);
+  const waitS = isNaN(seconds) ? SPOTIFY_QUOTA_WAIT_S : Math.max(seconds, 1);
+  quotaExceededUntil = Date.now() + waitS * 1000;
+  writeLocalStorageRaw(STORAGE_KEYS.SPOTIFY_QUOTA_UNTIL, String(quotaExceededUntil));
+  console.warn(`[spotify] 429 quota exceeded — pausing requests until ${new Date(quotaExceededUntil).toISOString()}`);
+  return new SpotifyQuotaExceededError(quotaExceededUntil);
+}
+
+/** Throws while the account's quota is used up; Spotify asks apps not to retry automatically. */
+export function assertQuotaAvailable(): void {
+  if (Date.now() < quotaExceededUntil) {
+    throw new SpotifyQuotaExceededError(quotaExceededUntil);
+  }
+}
+
+async function isQuotaExceeded(response: Response): Promise<boolean> {
+  if (response.status !== 429) return false;
+  try {
+    const text = await response.clone().text();
+    return parseSpotifyApiErrorBody(text)?.reason === 'QUOTA_EXCEEDED';
+  } catch (err) {
+    // An unreadable body falls through to ordinary rate-limit handling.
+    logCaughtError('spotify.api.isQuotaExceeded', err);
+    return false;
+  }
+}
+
+/**
+ * The only way the app calls the Spotify Web API. Fails fast while the quota is
+ * used up, and records a QUOTA_EXCEEDED response so every later call does too.
+ * The check runs immediately before `fetch`, so a request that slept through a
+ * rate-limit backoff can't slip out after another request opened the window.
+ */
+export async function spotifyFetch(url: string, init: RequestInit): Promise<Response> {
+  assertQuotaAvailable();
+  const response = await fetch(url, init);
+  if (await isQuotaExceeded(response)) {
+    throw markQuotaExceeded(response.headers.get('Retry-After'));
+  }
+  return response;
+}
+
 function isRateLimited(): boolean {
   return Date.now() < rateLimitedUntil;
 }
 
 function handleRateLimitResponse(response: Response): void {
   if (response.status === 429) {
-    const retryAfter = response.headers.get('Retry-After');
-    const waitSeconds = retryAfter ? parseInt(retryAfter, 10) : SPOTIFY_RATE_LIMIT_WAIT_S;
-    const waitMs = (isNaN(waitSeconds) ? SPOTIFY_RATE_LIMIT_WAIT_S : Math.max(waitSeconds, 1)) * 1000;
+    const waitMs = retryAfterMs(response, SPOTIFY_RATE_LIMIT_WAIT_S);
     rateLimitedUntil = Date.now() + waitMs;
     console.warn(`[spotify] 429 rate-limited — backing off for ${waitMs}ms`);
   }
+}
+
+// =============================================================================
+// Library URLs
+// =============================================================================
+
+const LIBRARY_URL = 'https://api.spotify.com/v1/me/library';
+
+function urisQuery(uris: string[]): string {
+  return `uris=${uris.map(encodeURIComponent).join(',')}`;
+}
+
+/** `PUT` saves and `DELETE` removes these items (at most 40 Spotify URIs). */
+export function libraryItemsUrl(uris: string[]): string {
+  return `${LIBRARY_URL}?${urisQuery(uris)}`;
+}
+
+/** Returns one boolean per URI, in order (at most 40 Spotify URIs). */
+export function libraryContainsUrl(uris: string[]): string {
+  return `${LIBRARY_URL}/contains?${urisQuery(uris)}`;
 }
 
 // =============================================================================
@@ -65,7 +165,7 @@ async function executeApiRequest<T>(
   token: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const response = await fetch(url, {
+  const response = await spotifyFetch(url, {
     ...options,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -171,6 +271,8 @@ export async function spotifyApiRequest<T>(
   token: string,
   options: RequestInit = {}
 ): Promise<T> {
+  assertQuotaAvailable();
+
   // Reject immediately if we're in a rate-limit back-off window
   if (isRateLimited()) {
     const waitMs = rateLimitedUntil - Date.now();

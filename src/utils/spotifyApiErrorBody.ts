@@ -16,7 +16,10 @@ export function parseSpotifyApiErrorBody(text: string): SpotifyApiErrorBody | nu
   }
   if (!isRecord(parsed)) return null;
   const errorField = parsed['error'];
-  if (!isRecord(errorField)) return null;
+  if (!isRecord(errorField)) {
+    const topLevelReason = parsed['reason'];
+    return typeof topLevelReason === 'string' ? { reason: topLevelReason } : null;
+  }
   const body: SpotifyApiErrorBody = {};
   const message = errorField['message'];
   if (typeof message === 'string') body.message = message;

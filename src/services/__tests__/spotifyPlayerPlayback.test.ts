@@ -190,4 +190,77 @@ describe('spotifyPlayerPlayback — Web API boundary', () => {
     expect(active).toBe(false);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
+
+  describe('while the Spotify quota is used up', () => {
+    function quotaResponse(): Response {
+      return new Response(JSON.stringify({ error: { status: 429, reason: 'QUOTA_EXCEEDED' } }), {
+        status: 429,
+        statusText: 'Too Many Requests',
+        headers: { 'Retry-After': '600' },
+      });
+    }
+
+    it('apiTransferPlayback stops after a QUOTA_EXCEEDED response instead of retrying', async () => {
+      // #given
+      const mod = await loadPlaybackModule();
+      const { SpotifyQuotaExceededError } = await import('@/services/spotify/api');
+      fetchMock.mockResolvedValueOnce(quotaResponse());
+
+      // #when
+      const promise = mod.apiTransferPlayback('device-1', 'token-1');
+
+      // #then
+      await expect(promise).rejects.toBeInstanceOf(SpotifyQuotaExceededError);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('apiEnsureDeviceActive stops polling after a QUOTA_EXCEEDED response', async () => {
+      // #given
+      const mod = await loadPlaybackModule();
+      const { SpotifyQuotaExceededError } = await import('@/services/spotify/api');
+      fetchMock.mockResolvedValueOnce(quotaResponse());
+
+      // #when
+      const promise = mod.apiEnsureDeviceActive('device-1', 'token-1', 5, 100);
+
+      // #then
+      await expect(promise).rejects.toBeInstanceOf(SpotifyQuotaExceededError);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('sends nothing to Spotify from the player helpers once the pause is set', async () => {
+      // #given
+      const mod = await loadPlaybackModule();
+      const api = await import('@/services/spotify/api');
+      api.markQuotaExceeded('600');
+
+      // #when
+      const results = await Promise.allSettled([
+        mod.apiPlayTrack('device-1', 'spotify:track:a'),
+        mod.apiSetVolume('device-1', 50),
+        mod.apiTransferPlayback('device-1', 'token-1'),
+        mod.apiEnsureDeviceActive('device-1', 'token-1', 3, 100),
+      ]);
+
+      // #then
+      for (const result of results) {
+        expect(result).toMatchObject({ status: 'rejected', reason: expect.any(api.SpotifyQuotaExceededError) });
+      }
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('apiPlayTrack recognises a top-level QUOTA_EXCEEDED reason', async () => {
+      // #given
+      const mod = await loadPlaybackModule();
+      const { SpotifyQuotaExceededError } = await import('@/services/spotify/api');
+      fetchMock
+        .mockResolvedValueOnce(emptyResponse(204))
+        .mockResolvedValueOnce(
+          new Response(JSON.stringify({ reason: 'QUOTA_EXCEEDED' }), { status: 429, statusText: 'Too Many Requests' }),
+        );
+
+      // #when / #then
+      await expect(mod.apiPlayTrack('device-1', 'spotify:track:a')).rejects.toBeInstanceOf(SpotifyQuotaExceededError);
+    });
+  });
 });

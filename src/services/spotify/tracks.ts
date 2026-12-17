@@ -1,7 +1,7 @@
 import type { ArtistRef, CollectionRef, MediaTrack } from '@/types/domain';
 import type { SpotifyArtist, SpotifyTrackItem } from './types';
 import { getLargestImage } from './types';
-import { spotifyApiRequest, fetchAllPaginated } from './api';
+import { spotifyApiRequest, fetchAllPaginated, libraryContainsUrl, libraryItemsUrl } from './api';
 import { spotifyAuth } from './auth';
 import {
   trackSavedCache,
@@ -166,7 +166,7 @@ interface BatchEntry {
   reject: (reason: unknown) => void;
 }
 
-const BATCH_SIZE = 50;
+const BATCH_SIZE = 40; // /me/library/contains accepts at most 40 URIs
 const BATCH_COLLECT_DELAY_MS = 50;
 const BATCH_INTER_CHUNK_DELAY_MS = 100;
 
@@ -191,7 +191,7 @@ async function _flushBatch(): Promise<void> {
     try {
       const token = await spotifyAuth.ensureValidToken();
       const data = await spotifyApiRequest<boolean[]>(
-        `https://api.spotify.com/v1/me/tracks/contains?ids=${ids.join(',')}`,
+        libraryContainsUrl(ids.map((id) => `spotify:track:${id}`)),
         token
       );
       const now = Date.now();
@@ -223,11 +223,7 @@ export function checkTrackSaved(trackId: string): Promise<boolean> {
 async function modifyTrackSaved(trackId: string, save: boolean): Promise<void> {
   const token = await spotifyAuth.ensureValidToken();
   const method = save ? 'PUT' : 'DELETE';
-  await spotifyApiRequest<void>('https://api.spotify.com/v1/me/tracks', token, {
-    method,
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ids: [trackId] }),
-  });
+  await spotifyApiRequest<void>(libraryItemsUrl([`spotify:track:${trackId}`]), token, { method });
 
   // Optimistically update the saved-track cache
   invalidateTrackSavedCache(trackId);
