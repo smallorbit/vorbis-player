@@ -144,8 +144,12 @@ describe('SpotifyPlaybackAdapter.playTrack', () => {
     const quotaError = new SpotifyQuotaExceededError(Date.now() + 60_000);
     vi.mocked(spotifyPlayer.playTrack).mockRejectedValueOnce(quotaError);
 
-    // #when / #then — the error surfaces after a single attempt
-    await expect(adapter.playTrack(makeTrack())).rejects.toBe(quotaError);
+    // #when / #then — it surfaces as the provider-level quota error after a single attempt
+    await expect(adapter.playTrack(makeTrack())).rejects.toMatchObject({
+      name: 'QuotaExceededError',
+      providerId: 'spotify',
+      retryAt: quotaError.retryAt,
+    });
     expect(vi.mocked(spotifyPlayer.playTrack)).toHaveBeenCalledTimes(1);
   });
 

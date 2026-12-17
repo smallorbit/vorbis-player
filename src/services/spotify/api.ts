@@ -2,6 +2,10 @@ import type { PaginatedResponse } from './types';
 import { SPOTIFY_QUOTA_WAIT_S, SPOTIFY_RATE_LIMIT_WAIT_S } from '@/constants/spotify';
 import { spotifyAuth } from './auth';
 import { AuthExpiredError } from '@/types/providerErrors';
+import { STORAGE_KEYS } from '@/constants/storage';
+import { parseSpotifyApiErrorBody } from '@/utils/spotifyApiErrorBody';
+import { readLocalStorageRaw, writeLocalStorageRaw } from '@/utils/persistedStorage';
+import { logCaughtError } from '@/utils/logCaughtError';
 
 /**
  * Structured error thrown for any non-OK Spotify Web API response.
@@ -57,8 +61,16 @@ function getInflightKey(url: string, method: string): string {
  */
 let rateLimitedUntil = 0;
 
-/** Quota state: no requests are sent until this timestamp passes. */
-let quotaExceededUntil = 0;
+/**
+ * Quota state: no requests are sent until this timestamp passes. Persisted so a
+ * reload doesn't resend the library loads against a quota that is still used up.
+ */
+let quotaExceededUntil = readPersistedQuotaUntil();
+
+function readPersistedQuotaUntil(): number {
+  const until = Number(readLocalStorageRaw(STORAGE_KEYS.SPOTIFY_QUOTA_UNTIL));
+  return Number.isFinite(until) && until > Date.now() ? until : 0;
+}
 
 function retryAfterMs(response: Response, fallbackS: number): number {
   const seconds = parseInt(response.headers.get('Retry-After') ?? '', 10);
@@ -73,6 +85,7 @@ export function markQuotaExceeded(retryAfterHeader: string | null): SpotifyQuota
   const seconds = parseInt(retryAfterHeader ?? '', 10);
   const waitS = isNaN(seconds) ? SPOTIFY_QUOTA_WAIT_S : Math.max(seconds, 1);
   quotaExceededUntil = Date.now() + waitS * 1000;
+  writeLocalStorageRaw(STORAGE_KEYS.SPOTIFY_QUOTA_UNTIL, String(quotaExceededUntil));
   console.warn(`[spotify] 429 quota exceeded — pausing requests until ${new Date(quotaExceededUntil).toISOString()}`);
   return new SpotifyQuotaExceededError(quotaExceededUntil);
 }
@@ -85,15 +98,30 @@ export function assertQuotaAvailable(): void {
 }
 
 async function isQuotaExceeded(response: Response): Promise<boolean> {
+  if (response.status !== 429) return false;
   try {
-    const body = (await response.clone().json()) as {
-      reason?: string;
-      error?: { reason?: string };
-    };
-    return (body.error?.reason ?? body.reason) === 'QUOTA_EXCEEDED';
-  } catch {
+    const text = await response.clone().text();
+    return parseSpotifyApiErrorBody(text)?.reason === 'QUOTA_EXCEEDED';
+  } catch (err) {
+    // An unreadable body falls through to ordinary rate-limit handling.
+    logCaughtError('spotify.api.isQuotaExceeded', err);
     return false;
   }
+}
+
+/**
+ * The only way the app calls the Spotify Web API. Fails fast while the quota is
+ * used up, and records a QUOTA_EXCEEDED response so every later call does too.
+ * The check runs immediately before `fetch`, so a request that slept through a
+ * rate-limit backoff can't slip out after another request opened the window.
+ */
+export async function spotifyFetch(url: string, init: RequestInit): Promise<Response> {
+  assertQuotaAvailable();
+  const response = await fetch(url, init);
+  if (await isQuotaExceeded(response)) {
+    throw markQuotaExceeded(response.headers.get('Retry-After'));
+  }
+  return response;
 }
 
 function isRateLimited(): boolean {
@@ -137,17 +165,13 @@ async function executeApiRequest<T>(
   token: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const response = await fetch(url, {
+  const response = await spotifyFetch(url, {
     ...options,
     headers: {
       Authorization: `Bearer ${token}`,
       ...options.headers,
     },
   });
-
-  if (response.status === 429 && (await isQuotaExceeded(response))) {
-    throw markQuotaExceeded(response.headers.get('Retry-After'));
-  }
 
   // Track 429s and set backoff
   handleRateLimitResponse(response);

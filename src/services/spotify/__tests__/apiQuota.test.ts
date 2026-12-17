@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { STORAGE_KEYS } from '@/constants/storage';
 
 vi.mock('../auth', () => ({
   spotifyAuth: {
@@ -134,5 +135,63 @@ describe('spotifyApiRequest — QUOTA_EXCEEDED', () => {
     expect(() => api.assertQuotaAvailable()).toThrow(api.SpotifyQuotaExceededError);
     vi.setSystemTime(Date.now() + 31_000);
     expect(() => api.assertQuotaAvailable()).not.toThrow();
+  });
+
+  it('recognises QUOTA_EXCEEDED as a top-level reason too', async () => {
+    // #given
+    const api = await freshApi();
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ reason: 'QUOTA_EXCEEDED' }), { status: 429, statusText: 'Too Many Requests' }),
+    );
+
+    // #when
+    const promise = api.spotifyApiRequest(URL, 'token');
+
+    // #then
+    await expect(promise).rejects.toBeInstanceOf(api.SpotifyQuotaExceededError);
+  });
+
+  it('keeps the quota pause across a reload', async () => {
+    // #given
+    const before = await freshApi();
+    before.markQuotaExceeded('600');
+
+    // #when
+    const after = await freshApi();
+
+    // #then
+    expect(localStorage.getItem(STORAGE_KEYS.SPOTIFY_QUOTA_UNTIL)).toBe(String(Date.now() + 600_000));
+    expect(() => after.assertQuotaAvailable()).toThrow(after.SpotifyQuotaExceededError);
+  });
+
+  it('ignores a persisted quota pause that has already passed', async () => {
+    // #given
+    localStorage.setItem(STORAGE_KEYS.SPOTIFY_QUOTA_UNTIL, String(Date.now() - 1));
+
+    // #when
+    const api = await freshApi();
+
+    // #then
+    expect(() => api.assertQuotaAvailable()).not.toThrow();
+  });
+
+  it('does not send a request that slept through a rate-limit backoff once the quota is used up', async () => {
+    // #given — a plain 429 starts a 1s backoff
+    const api = await freshApi();
+    fetchMock.mockResolvedValueOnce(
+      new Response('rate limited', { status: 429, statusText: 'Too Many Requests', headers: { 'Retry-After': '1' } }),
+    );
+    await expect(api.spotifyApiRequest(URL, 'token')).rejects.toBeInstanceOf(api.SpotifyApiError);
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout'] });
+    const waiting = expect(api.spotifyApiRequest(URL, 'token', { method: 'POST' }))
+      .rejects.toBeInstanceOf(api.SpotifyQuotaExceededError);
+
+    // #when — the quota runs out while that request is waiting
+    api.markQuotaExceeded('600');
+    await vi.advanceTimersByTimeAsync(1_000);
+
+    // #then
+    await waiting;
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

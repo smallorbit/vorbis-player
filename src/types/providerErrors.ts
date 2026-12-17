@@ -18,6 +18,18 @@ export class UnavailableTrackError extends Error {
   }
 }
 
+/** The provider refuses requests until `retryAt` (epoch ms); don't retry or skip ahead. */
+export class QuotaExceededError extends Error {
+  readonly providerId: ProviderId;
+  readonly retryAt: number;
+  constructor(providerId: ProviderId, retryAt: number) {
+    super(`Request quota used up for provider: ${providerId}`);
+    this.name = 'QuotaExceededError';
+    this.providerId = providerId;
+    this.retryAt = retryAt;
+  }
+}
+
 export type RequiredProviderAdapter = 'auth' | 'catalog' | 'playback';
 
 export class InvalidProviderDescriptorError extends Error {

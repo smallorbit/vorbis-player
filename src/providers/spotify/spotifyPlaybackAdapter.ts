@@ -11,7 +11,7 @@ import { spotifyApiRequest, SpotifyApiError, SpotifyQuotaExceededError } from '@
 import { SPOTIFY_MAX_RETRIES, SPOTIFY_BASE_BACKOFF_MS } from '@/constants/spotify';
 import { SPOTIFY_DEVICE_ACTIVATE_RETRIES, SPOTIFY_DEVICE_ACTIVATE_DELAY_MS } from '@/constants/timing';
 import { SESSION_EXPIRED_EVENT, onAppEvent } from '@/constants/events';
-import { AuthExpiredError, UnavailableTrackError } from '@/providers/errors';
+import { AuthExpiredError, QuotaExceededError, UnavailableTrackError } from '@/providers/errors';
 import { spotifyQueueSync } from './spotifyQueueSync';
 import { logSpotify, logArtRace } from '@/lib/debugLog';
 
@@ -93,6 +93,17 @@ export class SpotifyPlaybackAdapter implements PlaybackProvider {
   }
 
   async playTrack(track: MediaTrack, options?: { positionMs?: number }): Promise<void> {
+    try {
+      await this.startTrack(track, options);
+    } catch (error) {
+      if (error instanceof SpotifyQuotaExceededError) {
+        throw new QuotaExceededError('spotify', error.retryAt);
+      }
+      throw error;
+    }
+  }
+
+  private async startTrack(track: MediaTrack, options?: { positionMs?: number }): Promise<void> {
     const uri = track.playbackRef.ref;
     const startPositionMs = options?.positionMs;
 
