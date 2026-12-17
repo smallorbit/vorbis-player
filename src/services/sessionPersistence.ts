@@ -2,6 +2,8 @@ import type { MediaTrack, PlaybackSelection, ProviderId } from '@/types/domain';
 import { keyToCollectionRef } from '@/types/domain';
 import { STORAGE_KEYS } from '@/constants/storage';
 import { logCaughtError } from '@/utils/logCaughtError';
+import { providerRegistry } from '@/services/providerRegistry';
+import { logSession } from '@/lib/debugLog';
 import {
   readLocalStorageRaw,
   removeLocalStorageKey,
@@ -39,7 +41,19 @@ function sanitizeTrack(track: MediaTrack): MediaTrack {
   return { ...track, image: '' };
 }
 
+/**
+ * Skips the write when the snapshot holds content from a provider that is
+ * signed out. The player keeps that content in memory after a logout, and
+ * every periodic save would otherwise restore what the logout purge removed.
+ */
 export function saveSession(snapshot: SessionSnapshot): void {
+  const signedOut = providerRegistry
+    .getAll()
+    .find((descriptor) => !descriptor.auth.isAuthenticated() && sessionContainsProvider(snapshot, descriptor.id));
+  if (signedOut) {
+    logSession('not saving session — %s is signed out', signedOut.id);
+    return;
+  }
   try {
     const sanitized: SessionSnapshot = {
       ...snapshot,
