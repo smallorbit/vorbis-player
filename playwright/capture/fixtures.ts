@@ -3,7 +3,7 @@ import spotifySnapshot from '../fixtures/data/spotify-snapshot.json' with { type
 import dropboxSnapshot from '../fixtures/data/dropbox-snapshot.json' with { type: 'json' };
 
 const APP_URL = 'http://127.0.0.1:3000';
-const PREFERRED_PLAYLIST_NAME = 'Demo Mix';
+const PREFERRED_PLAYLIST_NAME = 'Night Drive';
 
 function defaultPlaylistKey(): string {
   const preferred = spotifySnapshot.playlists?.find((p) => p.name === PREFERRED_PLAYLIST_NAME);
