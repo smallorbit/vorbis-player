@@ -23,17 +23,13 @@ function getSpotifyRedirectUri(): string {
 
 const SCOPES = [
   'streaming',
-  'user-read-email',
   'user-read-private',
   'user-read-playback-state',
   'user-modify-playback-state',
-  'user-read-currently-playing',
-  'user-read-recently-played',
   'playlist-read-private',
   'playlist-read-collaborative',
   'user-library-read',
   'user-library-modify',
-  'user-top-read',
   'playlist-modify-public',
   'playlist-modify-private',
 ];

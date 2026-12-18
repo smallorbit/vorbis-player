@@ -2,6 +2,8 @@ import type { MediaTrack, PlaybackSelection, ProviderId } from '@/types/domain';
 import { keyToCollectionRef } from '@/types/domain';
 import { STORAGE_KEYS } from '@/constants/storage';
 import { logCaughtError } from '@/utils/logCaughtError';
+import { providerRegistry } from '@/services/providerRegistry';
+import { logSession } from '@/lib/debugLog';
 import {
   readLocalStorageRaw,
   removeLocalStorageKey,
@@ -39,7 +41,19 @@ function sanitizeTrack(track: MediaTrack): MediaTrack {
   return { ...track, image: '' };
 }
 
+/**
+ * Skips the write when the snapshot holds content from a provider that is
+ * signed out. The player keeps that content in memory after a logout, and
+ * every periodic save would otherwise restore what the logout purge removed.
+ */
 export function saveSession(snapshot: SessionSnapshot): void {
+  const signedOut = providerRegistry
+    .getAll()
+    .find((descriptor) => !descriptor.auth.isAuthenticated() && sessionContainsProvider(snapshot, descriptor.id));
+  if (signedOut) {
+    logSession('not saving session — %s is signed out', signedOut.id);
+    return;
+  }
   try {
     const sanitized: SessionSnapshot = {
       ...snapshot,
@@ -181,4 +195,22 @@ export function isSessionStale(
 
 export function clearSession(): void {
   removeLocalStorageKey(STORAGE_KEYS.LAST_SESSION);
+}
+
+/** True when the saved session references `provider` content in its selection or queue. */
+function sessionContainsProvider(session: SessionSnapshot, provider: ProviderId): boolean {
+  const { selection } = session;
+  if (selection.type === 'collection' && selection.ref.provider === provider) return true;
+  if (selection.type === 'liked' && selection.provider === provider) return true;
+  return session.queueTracks?.some((track) => track.provider === provider) ?? false;
+}
+
+/**
+ * Drop the saved session when it holds any of `provider`'s content. Used by the
+ * logout purge (#1827): a mixed queue can't be trimmed without breaking its
+ * indices, so the whole session goes.
+ */
+export function clearSessionIfContainsProvider(provider: ProviderId): void {
+  const session = loadSession();
+  if (session && sessionContainsProvider(session, provider)) clearSession();
 }
