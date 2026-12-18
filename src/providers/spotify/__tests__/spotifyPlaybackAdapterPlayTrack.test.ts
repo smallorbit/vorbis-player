@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SpotifyPlaybackAdapter } from '@/providers/spotify/spotifyPlaybackAdapter';
 import { spotifyPlayer, waitForSpotifyReady } from '@/services/spotifyPlayer';
 import { makeTrack as makeTrackFixture } from '@/test/fixtures';
+import { SpotifyApiError, SpotifyQuotaExceededError } from '@/services/spotify/api';
 
 vi.mock('@/services/spotifyPlayer', () => ({
   spotifyPlayer: {
@@ -137,5 +138,35 @@ describe('SpotifyPlaybackAdapter.playTrack', () => {
       undefined,
       42_000,
     );
+  });
+  it('does not retry play when the Spotify quota is used up', async () => {
+    // #given — play fails with a quota error
+    const quotaError = new SpotifyQuotaExceededError(Date.now() + 60_000);
+    vi.mocked(spotifyPlayer.playTrack).mockRejectedValueOnce(quotaError);
+
+    // #when / #then — it surfaces as the provider-level quota error after a single attempt
+    await expect(adapter.playTrack(makeTrack())).rejects.toMatchObject({
+      name: 'QuotaExceededError',
+      providerId: 'spotify',
+      retryAt: quotaError.retryAt,
+    });
+    expect(vi.mocked(spotifyPlayer.playTrack)).toHaveBeenCalledTimes(1);
+  });
+
+  it('still retries play on a plain 429', async () => {
+    // #given — first play is rate limited with a 1s Retry-After, second succeeds
+    vi.useFakeTimers();
+    vi.mocked(spotifyPlayer.playTrack)
+      .mockRejectedValueOnce(new SpotifyApiError(429, 'Too Many Requests', 'Spotify API error: 429 Retry-After: 1'))
+      .mockResolvedValueOnce(undefined);
+
+    // #when
+    const promise = adapter.playTrack(makeTrack());
+    await vi.advanceTimersByTimeAsync(1_000);
+    await promise;
+    vi.useRealTimers();
+
+    // #then
+    expect(vi.mocked(spotifyPlayer.playTrack)).toHaveBeenCalledTimes(2);
   });
 });

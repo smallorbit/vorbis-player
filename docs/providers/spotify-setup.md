@@ -2,9 +2,21 @@
 
 This guide walks you through creating a Spotify developer app and configuring Vorbis Player to stream music from your Spotify account.
 
+## How Spotify access works
+
+Vorbis Player is an open-source, self-hosted app. There is no shared Vorbis Player Spotify app: everyone who runs it registers **their own** Spotify app, which Spotify places on its **Personal** tier. On that tier:
+
+- **Non-commercial, personal use only.** Spotify describes it as "Build for yourself. Add Spotify to a personal, non-commercial project." Don't charge for, advertise in, or run a public Spotify service with your instance.
+- **You plus up to 5 users.** Only the app owner and up to five other Spotify users you add under **User Management** in the Developer Dashboard can connect Spotify. Anyone else is blocked at sign-in, even if your instance is reachable on the web.
+- **The app owner needs Spotify Premium.**
+- **Shared quota.** Request quotas are counted per developer account and shared across all of your Spotify apps, on top of short-term rate limits.
+- **You are the developer.** Creating the app means you accept the [Spotify Developer Terms](https://developer.spotify.com/terms) and [Developer Policy](https://developer.spotify.com/policy) for your instance. Read them; the current versions apply to existing apps from January 7, 2027.
+
+See Spotify's [access tiers](https://developer.spotify.com/documentation/web-api/concepts/access-tiers) page for the current details.
+
 ## Requirements
 
-- A [Spotify account](https://www.spotify.com) — **Premium subscription required** for playback
+- A [Spotify account](https://www.spotify.com) — **Premium subscription required** for the app owner and for playback
 - A [Spotify Developer account](https://developer.spotify.com) (free, same login as your Spotify account)
 
 ## Step 1: Create a Spotify App
@@ -17,6 +29,7 @@ This guide walks you through creating a Spotify developer app and configuring Vo
    - **Redirect URI**: Add `http://127.0.0.1:3000/auth/spotify/callback`
    - **Which API/SDKs are you planning to use?**: Check **Web Playback SDK**
 4. Agree to the Developer Terms of Service and click **Save**
+5. New apps start on the **Personal** tier. You can check this under **Web API tier** on the app's overview page.
 
 > **Important**: Use `http://127.0.0.1:3000` — not `http://localhost:3000`. Spotify's OAuth requires this exact address.
 
@@ -46,16 +59,23 @@ npm run dev
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser (not `localhost`).
 
-## Step 5: Connect Spotify
+## Step 5: Add Your Users (optional)
+
+To let anyone besides yourself connect Spotify (up to 5 people):
+
+1. In the [Developer Dashboard](https://developer.spotify.com/dashboard), open your app → **User Management**
+2. Add each person's name and the email address of their Spotify account
+
+## Step 6: Connect Spotify
 
 1. Click **Connect** on the Spotify card on the welcome screen
 2. You'll be redirected to Spotify to authorize the app
 3. After authorizing, you'll be sent back to the player
 4. Your playlists and Liked Songs will load automatically
 
-## Deploying to Production
+## Hosting Your Instance
 
-When deploying (e.g., to Vercel), you'll need to update the redirect URI:
+You can host your own instance (e.g., on Vercel) for yourself and the users you added. It is still a Personal-tier app: only those users can connect Spotify, and it must stay non-commercial. Update the redirect URI when you deploy:
 
 1. Go back to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) → your app → **Settings**
 2. Under **Redirect URIs**, add your production URL:

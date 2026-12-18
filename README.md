@@ -169,4 +169,6 @@ React 18 · TypeScript 5 · Vite 6 · styled-components · Tailwind CSS · shadc
 
 ## License
 
-MIT
+Vorbis Player's own code is released under the [MIT License](./LICENSE).
+
+The license does not cover Spotify's platform, SDKs, content or marks. Spotify content (including album art and metadata) remains Spotify's and its licensors'. If you run Vorbis Player with Spotify, you register your own Spotify app and agree to the [Spotify Developer Terms](https://developer.spotify.com/terms) and [Developer Policy](https://developer.spotify.com/policy) yourself, and you and your users may not modify or create derivative works based on the Spotify Platform, Spotify Service or Spotify Content.

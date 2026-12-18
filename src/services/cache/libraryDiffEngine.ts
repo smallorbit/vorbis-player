@@ -6,11 +6,25 @@ import {
   getAllUserPlaylists,
   getAllUserAlbums,
   invalidateLikedSongsCaches,
+  spotifyAuth,
 } from '../spotify';
 import * as cache from './libraryCache';
 import type { LibraryChanges } from './cacheTypes';
 
 const ENGINE_PROVIDER = 'spotify' as const;
+
+/**
+ * False once the sync was cancelled or Spotify signed out. Checked right before
+ * each cache write: a sync still in flight at logout must not put back what the
+ * logout purge removed.
+ */
+export function canWriteSyncResults(signal: AbortSignal): boolean {
+  return !signal.aborted && spotifyAuth.isAuthenticated();
+}
+
+function assertCanWrite(signal: AbortSignal): void {
+  if (!canWriteSyncResults(signal)) throw new DOMException('Sync cancelled', 'AbortError');
+}
 
 export async function detectChanges(signal: AbortSignal): Promise<LibraryChanges> {
   const [playlistsMeta, albumsMeta, likedMeta] = await Promise.all([
@@ -59,6 +73,7 @@ export async function applyChanges(
 
   if (changes.likedSongsChanged) {
     await invalidateLikedSongsCaches();
+    assertCanWrite(signal);
     await cache.putMeta('likedSongs', {
       lastValidated: Date.now(),
       totalCount: changes.newLikedSongsCount,
@@ -89,6 +104,7 @@ async function syncPlaylists(newTotal: number, signal: AbortSignal): Promise<Med
   if (signal.aborted) throw new DOMException('Request aborted', 'AbortError');
 
   const allFetched = await getAllUserPlaylists(signal);
+  assertCanWrite(signal);
 
   const fetchedIds = new Set(allFetched.map((p) => p.id));
   const revisions: Record<string, string> = { ...(meta?.revisions ?? {}) };
@@ -118,6 +134,7 @@ async function syncPlaylists(newTotal: number, signal: AbortSignal): Promise<Med
   }
   await Promise.all(writes);
 
+  assertCanWrite(signal);
   await cache.putMeta('playlists', {
     lastValidated: Date.now(),
     totalCount: newTotal,
@@ -136,6 +153,7 @@ async function syncAlbums(
     .filter((a) => a.provider === ENGINE_PROVIDER);
 
   const allFetched = await getAllUserAlbums(signal);
+  assertCanWrite(signal);
 
   const fetchedIds = new Set(allFetched.map((a) => a.id));
 
@@ -162,6 +180,7 @@ async function syncAlbums(
   const seen = new Set<string>();
   const deduped = finalAlbums.filter(a => seen.has(a.id) ? false : (seen.add(a.id), true));
 
+  assertCanWrite(signal);
   await cache.putMeta('albums', {
     lastValidated: Date.now(),
     totalCount: deduped.length,

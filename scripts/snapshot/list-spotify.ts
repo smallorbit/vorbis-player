@@ -9,15 +9,12 @@ import type { SpotifyApiClient } from './spotify-api.ts';
  *   - <id>  <name>  (<N> tracks, <M> followers)
  *   ALBUMS (saved)
  *   - <id>  <name> — <artists>  (<N> tracks)
- *   RECENTLY PLAYED
- *   - track:<id>  <name> — <artists>
  *   LIKED-TRACKS COUNT: <N>
  */
 export async function runListSpotify(client: SpotifyApiClient): Promise<void> {
-  const [playlists, savedAlbums, recentlyPlayed, likedCount] = await Promise.all([
+  const [playlists, savedAlbums, likedCount] = await Promise.all([
     client.listMyPlaylists(),
     client.listMySavedAlbums(),
-    client.getRecentlyPlayed(20),
     client.getLikedTracksCount(),
   ]);
 
@@ -37,12 +34,6 @@ export async function runListSpotify(client: SpotifyApiClient): Promise<void> {
     const { album } = entry;
     const artists = album.artists.map((a) => a.name).join(', ');
     console.log(`- ${album.id}\t${album.name} — ${artists}  (${album.total_tracks} tracks)`);
-  }
-
-  console.log('\nRECENTLY PLAYED');
-  for (const item of recentlyPlayed) {
-    const artists = item.track.artists.map((a) => a.name).join(', ');
-    console.log(`- track:${item.track.id}\t${item.track.name} — ${artists}`);
   }
 
   console.log(`\nLIKED-TRACKS COUNT: ${likedCount}`);

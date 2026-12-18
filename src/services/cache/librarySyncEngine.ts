@@ -23,7 +23,7 @@ import {
 } from '../spotify';
 import { connectivityStore } from '@/stores/connectivityStore';
 import * as cache from './libraryCache';
-import { detectChanges, applyChanges } from './libraryDiffEngine';
+import { detectChanges, applyChanges, canWriteSyncResults } from './libraryDiffEngine';
 import { writeLikedCountSnapshot } from './likedCountSnapshot';
 import type {
   LibraryChanges,
@@ -261,6 +261,7 @@ export class SpotifyLibrarySyncEngine {
 
     this.updateState({ isSyncing: true });
     this.abortController = new AbortController();
+    const { signal } = this.abortController;
 
     let allPlaylists: MediaCollection[] = [];
     let allAlbums: MediaCollection[] = [];
@@ -268,7 +269,7 @@ export class SpotifyLibrarySyncEngine {
     const onPlaylistsUpdate: CollectionsUpdateCallback = (playlists, isComplete) => {
       allPlaylists = playlists;
       this.notifyListeners(allPlaylists, allAlbums);
-      if (isComplete) {
+      if (isComplete && canWriteSyncResults(signal)) {
         cache.replaceProviderPlaylists(this.providerId, allPlaylists).catch(() => {});
         const revisions: Record<string, string> = {};
         for (const p of allPlaylists) {
@@ -285,7 +286,7 @@ export class SpotifyLibrarySyncEngine {
     const onAlbumsUpdate: CollectionsUpdateCallback = (albums, isComplete) => {
       allAlbums = albums;
       this.notifyListeners(allPlaylists, allAlbums);
-      if (isComplete) {
+      if (isComplete && canWriteSyncResults(signal)) {
         cache.replaceProviderAlbums(this.providerId, allAlbums).catch(() => {});
         cache.putMeta('albums', {
           lastValidated: Date.now(),
@@ -295,19 +296,17 @@ export class SpotifyLibrarySyncEngine {
     };
 
     try {
-      const likedCountPromise = getLikedSongsCount(this.abortController.signal).catch(() => 0);
+      const likedCountPromise = getLikedSongsCount(signal).catch(() => 0);
 
-      await getUserLibraryInterleaved(
-        onPlaylistsUpdate,
-        onAlbumsUpdate,
-        this.abortController.signal,
-      );
+      await getUserLibraryInterleaved(onPlaylistsUpdate, onAlbumsUpdate, signal);
 
       const likedCount = await likedCountPromise;
-      cache.putMeta('likedSongs', {
-        lastValidated: Date.now(),
-        totalCount: likedCount,
-      }).catch(() => {});
+      if (canWriteSyncResults(signal)) {
+        cache.putMeta('likedSongs', {
+          lastValidated: Date.now(),
+          totalCount: likedCount,
+        }).catch(() => {});
+      }
 
       this.updateState({
         isInitialLoadComplete: true,

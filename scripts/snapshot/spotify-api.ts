@@ -84,7 +84,6 @@ export interface SpotifyApiClient {
   getLikedTracks(limit: number): Promise<RawSpotifyTrack[]>;
   listMyPlaylists(): Promise<Array<{ id: string; name: string; tracks: { total: number }; followers?: { total: number } }>>;
   listMySavedAlbums(): Promise<Array<{ album: { id: string; name: string; artists: Array<{ name: string }>; total_tracks: number } }>>;
-  getRecentlyPlayed(limit: number): Promise<Array<{ track: { id: string; name: string; artists: Array<{ name: string }> } }>>;
   getLikedTracksCount(): Promise<number>;
 }
 
@@ -178,14 +177,6 @@ export function createSpotifyApiClient(accessToken: string): SpotifyApiClient {
         `${SPOTIFY_API_BASE}/me/albums?limit=50`,
         100,
       );
-    },
-
-    async getRecentlyPlayed(limit: number) {
-      const data = await spotifyFetch<{ items: Array<{ track: { id: string; name: string; artists: Array<{ name: string }> } }> }>(
-        accessToken,
-        `${SPOTIFY_API_BASE}/me/player/recently-played?limit=${limit}`,
-      );
-      return data.items;
     },
 
     async getLikedTracksCount() {
