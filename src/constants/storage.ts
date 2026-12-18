@@ -59,6 +59,10 @@ export const STORAGE_KEYS = {
   // Spotify authentication
   SPOTIFY_TOKEN: storageKey('spotify-token'),
   SPOTIFY_CODE_VERIFIER: storageKey('spotify-code-verifier'),
+  SPOTIFY_OAUTH_STATE: storageKey('spotify-oauth-state'),
+
+  // Spotify API quota pause; app-wide, so the disconnect purge keeps it
+  SPOTIFY_QUOTA_UNTIL: storageKey('spotify-quota-until'),
 
   // Dropbox authentication and sync
   DROPBOX_TOKEN: storageKey('dropbox-token'),

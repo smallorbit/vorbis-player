@@ -10,6 +10,7 @@
  * `MediaTrack`), so everything the engine caches and emits is provider-neutral.
  *
  * Pauses when the browser tab is hidden, resumes + immediate sync on focus.
+ * Skips cycles while offline and syncs immediately on reconnect.
  */
 
 import type { MediaCollection } from '@/types/domain';
@@ -20,8 +21,9 @@ import {
   getUserLibraryInterleaved,
   spotifyAuth,
 } from '../spotify';
+import { connectivityStore } from '@/stores/connectivityStore';
 import * as cache from './libraryCache';
-import { detectChanges, applyChanges } from './libraryDiffEngine';
+import { detectChanges, applyChanges, canWriteSyncResults } from './libraryDiffEngine';
 import { writeLikedCountSnapshot } from './likedCountSnapshot';
 import type {
   LibraryChanges,
@@ -48,6 +50,7 @@ export class SpotifyLibrarySyncEngine {
   private abortController: AbortController | null = null;
   private pollIntervalMs = DEFAULT_POLL_INTERVAL_MS;
   private isSyncInProgress = false;
+  private unsubscribeConnectivity: (() => void) | null = null;
 
   private state: SyncState = {
     isInitialLoadComplete: false,
@@ -83,6 +86,7 @@ export class SpotifyLibrarySyncEngine {
       if (typeof document !== 'undefined') {
         document.addEventListener('visibilitychange', this.handleVisibilityChange);
       }
+      this.unsubscribeConnectivity ??= connectivityStore.subscribe(this.handleConnectivityChange);
 
       await this.initialLoad();
       this.startPollingInterval();
@@ -107,12 +111,15 @@ export class SpotifyLibrarySyncEngine {
     if (typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     }
+    this.unsubscribeConnectivity?.();
+    this.unsubscribeConnectivity = null;
   }
 
   /** Force an immediate sync cycle. When force is true, skip change detection and re-fetch everything. */
   async syncNow(force = false): Promise<void> {
     if (this.isSyncInProgress) return;
     if (!spotifyAuth.isAuthenticated()) return;
+    if (!connectivityStore.isOnline()) return;
 
     this.isSyncInProgress = true;
     this.abortController = new AbortController();
@@ -254,6 +261,7 @@ export class SpotifyLibrarySyncEngine {
 
     this.updateState({ isSyncing: true });
     this.abortController = new AbortController();
+    const { signal } = this.abortController;
 
     let allPlaylists: MediaCollection[] = [];
     let allAlbums: MediaCollection[] = [];
@@ -261,7 +269,7 @@ export class SpotifyLibrarySyncEngine {
     const onPlaylistsUpdate: CollectionsUpdateCallback = (playlists, isComplete) => {
       allPlaylists = playlists;
       this.notifyListeners(allPlaylists, allAlbums);
-      if (isComplete) {
+      if (isComplete && canWriteSyncResults(signal)) {
         cache.replaceProviderPlaylists(this.providerId, allPlaylists).catch(() => {});
         const revisions: Record<string, string> = {};
         for (const p of allPlaylists) {
@@ -278,7 +286,7 @@ export class SpotifyLibrarySyncEngine {
     const onAlbumsUpdate: CollectionsUpdateCallback = (albums, isComplete) => {
       allAlbums = albums;
       this.notifyListeners(allPlaylists, allAlbums);
-      if (isComplete) {
+      if (isComplete && canWriteSyncResults(signal)) {
         cache.replaceProviderAlbums(this.providerId, allAlbums).catch(() => {});
         cache.putMeta('albums', {
           lastValidated: Date.now(),
@@ -288,19 +296,17 @@ export class SpotifyLibrarySyncEngine {
     };
 
     try {
-      const likedCountPromise = getLikedSongsCount(this.abortController.signal).catch(() => 0);
+      const likedCountPromise = getLikedSongsCount(signal).catch(() => 0);
 
-      await getUserLibraryInterleaved(
-        onPlaylistsUpdate,
-        onAlbumsUpdate,
-        this.abortController.signal,
-      );
+      await getUserLibraryInterleaved(onPlaylistsUpdate, onAlbumsUpdate, signal);
 
       const likedCount = await likedCountPromise;
-      cache.putMeta('likedSongs', {
-        lastValidated: Date.now(),
-        totalCount: likedCount,
-      }).catch(() => {});
+      if (canWriteSyncResults(signal)) {
+        cache.putMeta('likedSongs', {
+          lastValidated: Date.now(),
+          totalCount: likedCount,
+        }).catch(() => {});
+      }
 
       this.updateState({
         isInitialLoadComplete: true,
@@ -367,6 +373,15 @@ export class SpotifyLibrarySyncEngine {
       }
     }
   }
+
+  private handleConnectivityChange = (isOnline: boolean): void => {
+    // initialLoad is still fetching; a parallel sync would race it on the
+    // cache and orphan its abort controller.
+    if (!isOnline || this.startPromise) return;
+    this.syncNow().catch((err) => {
+      console.warn('[librarySyncEngine] Sync on reconnect failed:', err);
+    });
+  };
 
   private handleVisibilityChange = (): void => {
     if (typeof document === 'undefined') return;

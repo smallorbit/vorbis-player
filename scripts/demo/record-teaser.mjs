@@ -1,6 +1,6 @@
 // Records the Vorbis Player teaser against the mock provider.
-// The awaken playlist is used because its eight albums carry 1600px art in the fixture
-// (upgraded from the Cover Art Archive); other fixture albums are 300px.
+// The Slow Burn playlist is used because its seven albums carry 1200-1600px art in the
+// fixture; other fixture albums use 500px Cover Art Archive covers.
 // Usage: npm run demo:record -- <outDir>   (dev server must be running with VITE_MOCK_PROVIDER=true)
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
@@ -26,7 +26,7 @@ let H = Number(process.env.DEMO_HEIGHT) || 1080;
 const CAPTURE = ['screen', 'x11'].includes(process.env.DEMO_CAPTURE ?? '') ? 'screen' : 'playwright';
 const FPS = Number(process.env.DEMO_FPS) || 60;
 const GRABBER = process.platform === 'darwin' ? 'avfoundation' : 'x11grab';
-const PLAYLIST = 'playlist_29c76609'; // awaken (one track per album, high-res fixture art)
+const PLAYLIST = 'playlist_29c76609'; // Slow Burn (one track per album, high-res fixture art)
 
 const CURSOR_SCRIPT = `
 (() => {

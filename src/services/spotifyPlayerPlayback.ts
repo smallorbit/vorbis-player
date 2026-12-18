@@ -1,5 +1,5 @@
 import { spotifyAuth } from './spotify';
-import { SpotifyApiError } from './spotify/api';
+import { SpotifyApiError, SpotifyQuotaExceededError, assertQuotaAvailable, spotifyFetch } from './spotify/api';
 import { SPOTIFY_TRANSFER_RETRY_COUNT } from '@/constants/spotify';
 import { logSpotify } from '@/lib/debugLog';
 import { TRANSFER_RETRY_DELAY_MS } from '@/constants/timing';
@@ -54,7 +54,7 @@ async function apiSetShuffleOff(deviceId: string): Promise<void> {
   shuffleOffFired = true;
   try {
     const token = await spotifyAuth.ensureValidToken();
-    await fetch(
+    await spotifyFetch(
       `https://api.spotify.com/v1/me/player/shuffle?state=false&device_id=${deviceId}`,
       {
         method: 'PUT',
@@ -78,9 +78,10 @@ export async function apiPlayTrack(
 
   logSpotify('Web API play track deviceId=%s queueSize=%d positionMs=%s', deviceId, uris.length, positionMs ?? 0);
 
+  assertQuotaAvailable();
   await apiSetShuffleOff(deviceId);
 
-  const response = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`, {
+  const response = await spotifyFetch(`https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`, {
     method: 'PUT',
     body: JSON.stringify({ uris, position_ms: positionMs ?? 0 }),
     headers: {
@@ -110,9 +111,10 @@ export async function apiPlayContext(
 
   logSpotify('Web API play context uri=%s offset=%s', contextUri, offsetPosition ?? '(none)');
 
+  assertQuotaAvailable();
   await apiSetShuffleOff(deviceId);
 
-  const response = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`, {
+  const response = await spotifyFetch(`https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`, {
     method: 'PUT',
     body: JSON.stringify(body),
     headers: {
@@ -134,9 +136,10 @@ export async function apiPlayPlaylist(
 
   logSpotify('Web API play URIs list length=%d deviceId=%s', uris.length, deviceId);
 
+  assertQuotaAvailable();
   await apiSetShuffleOff(deviceId);
 
-  const response = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`, {
+  const response = await spotifyFetch(`https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`, {
     method: 'PUT',
     body: JSON.stringify({ uris, position_ms: 0 }),
     headers: {
@@ -160,7 +163,7 @@ export async function apiSetVolume(
   const token = await spotifyAuth.ensureValidToken();
   const url = `https://api.spotify.com/v1/me/player/volume?device_id=${deviceId}&volume_percent=${clamped}`;
 
-  const response = await fetch(url, {
+  const response = await spotifyFetch(url, {
     method: 'PUT',
     headers: { Authorization: `Bearer ${token}` },
   });
@@ -179,7 +182,7 @@ export async function apiTransferPlayback(
 
   for (let attempt = 0; attempt < SPOTIFY_TRANSFER_RETRY_COUNT; attempt++) {
     try {
-      const response = await fetch('https://api.spotify.com/v1/me/player', {
+      const response = await spotifyFetch('https://api.spotify.com/v1/me/player', {
         method: 'PUT',
         headers,
         body,
@@ -194,6 +197,7 @@ export async function apiTransferPlayback(
       }
       return false;
     } catch (error) {
+      if (error instanceof SpotifyQuotaExceededError) throw error;
       if (attempt === 0) {
         console.warn('[spotifyPlayer] Transfer playback network error, retrying:', error);
         await new Promise(resolve => setTimeout(resolve, TRANSFER_RETRY_DELAY_MS));
@@ -214,7 +218,7 @@ export async function apiEnsureDeviceActive(
 ): Promise<boolean> {
   for (let i = 0; i < maxRetries; i++) {
     try {
-      const response = await fetch('https://api.spotify.com/v1/me/player', {
+      const response = await spotifyFetch('https://api.spotify.com/v1/me/player', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -233,6 +237,7 @@ export async function apiEnsureDeviceActive(
         await new Promise(resolve => setTimeout(resolve, delay));
       }
     } catch (error) {
+      if (error instanceof SpotifyQuotaExceededError) throw error;
       console.warn(`[spotifyPlayer] Error checking device status (attempt ${i + 1}):`, error);
       if (i < maxRetries - 1) {
         const delay = initialDelayMs * Math.pow(2, i);

@@ -3,6 +3,8 @@ import type { MediaTrack, PlaybackSelection } from '@/types/domain';
 import { saveSession, loadSession, clearSession } from '@/services/sessionPersistence';
 import type { SessionSnapshot } from '@/services/sessionPersistence';
 import { logSession } from '@/lib/debugLog';
+import { STORAGE_KEYS } from '@/constants/storage';
+import { LOCAL_STORAGE_CHANGE_EVENT, onAppEvent } from '@/constants/events';
 
 const DEBOUNCE_MS = 1000;
 const PERIODIC_SAVE_INTERVAL_MS = 10_000;
@@ -39,6 +41,15 @@ export function useSessionPersistence(
     );
     setLastSession(loaded);
   }, []);
+
+  // A logout purge removes the saved session; drop the Resume card with it.
+  useEffect(
+    () =>
+      onAppEvent(LOCAL_STORAGE_CHANGE_EVENT, ({ key, newValue }) => {
+        if (key === STORAGE_KEYS.LAST_SESSION && newValue === null) setLastSession(null);
+      }),
+    [],
+  );
 
   const buildSnapshot = useCallback((): SessionSnapshot | null => {
     if (!selection || tracks.length === 0) return null;

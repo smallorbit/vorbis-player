@@ -11,11 +11,11 @@ import type { PlaybackHandlers } from '../PlayerContent';
 import { theme } from '@/styles/theme';
 
 // Mock ResizeObserver
-global.ResizeObserver = vi.fn(() => ({
+global.ResizeObserver = vi.fn(function () { return {
   observe: vi.fn(),
   unobserve: vi.fn(),
   disconnect: vi.fn(),
-})) as unknown as typeof ResizeObserver;
+}; }) as unknown as typeof ResizeObserver;
 
 vi.mock('@/hooks/useLibrarySync', () => ({
   useLibrarySync: vi.fn(() => ({

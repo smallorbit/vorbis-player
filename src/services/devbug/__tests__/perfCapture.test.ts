@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import type { Mock } from 'vitest';
 import { startPerfCapture, stopPerfCapture, collectPerfData } from '../perfCapture';
 import type { PerfData } from '@/types/devbug';
 import { defined } from '@/test/defined';
@@ -6,15 +7,15 @@ import { defined } from '@/test/defined';
 type ObserverCallback = (list: { getEntries: () => PerformanceEntry[] }) => void;
 
 interface MockObserver {
-  observe: ReturnType<typeof vi.fn>;
-  disconnect: ReturnType<typeof vi.fn>;
+  observe: Mock<(options: { type: string }) => void>;
+  disconnect: Mock<() => void>;
   callback: ObserverCallback;
 }
 
 function makeMockObserver(callback: ObserverCallback): MockObserver {
   return {
-    observe: vi.fn(),
-    disconnect: vi.fn(),
+    observe: vi.fn<(options: { type: string }) => void>(),
+    disconnect: vi.fn<() => void>(),
     callback,
   };
 }
@@ -23,7 +24,7 @@ let lcpMock: MockObserver | null = null;
 let longTaskMock: MockObserver | null = null;
 
 function setupPerformanceObserverMock(supported: Set<string> = new Set(['largest-contentful-paint', 'longtask'])): void {
-  const MockObserverConstructor = vi.fn().mockImplementation((callback: ObserverCallback) => {
+  const MockObserverConstructor = vi.fn().mockImplementation(function (callback: ObserverCallback) {
     const mock = makeMockObserver(callback);
     const firstCallCount = MockObserverConstructor.mock.calls.length;
     if (firstCallCount === 1) {

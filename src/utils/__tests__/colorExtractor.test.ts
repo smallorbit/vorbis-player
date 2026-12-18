@@ -112,7 +112,11 @@ describe('colorExtractor', () => {
 
       // Mock Image to trigger onerror (jsdom has no canvas)
       const OriginalImage = global.Image;
+      let imagesCreated = 0;
       class MockImage {
+        constructor() {
+          imagesCreated += 1;
+        }
         crossOrigin = '';
         onload: (() => void) | null = null;
         onerror: (() => void) | null = null;
@@ -128,16 +132,14 @@ describe('colorExtractor', () => {
       }
 
       // #then - first entry (img-0) should be evicted, later entries should remain
-      const imgSpy = vi.spyOn(global, 'Image');
-
       // img-50 should still be cached — no new Image created
+      const createdBeforeCachedLookup = imagesCreated;
       await mod.extractDominantColor('https://example.com/img-50.jpg');
-      expect(imgSpy).not.toHaveBeenCalled();
+      expect(imagesCreated).toBe(createdBeforeCachedLookup);
 
       // img-0 was evicted, so extracting it again will create a new Image
-      imgSpy.mockClear();
       await mod.extractDominantColor('https://example.com/img-0.jpg');
-      expect(imgSpy).toHaveBeenCalled();
+      expect(imagesCreated).toBe(createdBeforeCachedLookup + 1);
 
       global.Image = OriginalImage;
     });

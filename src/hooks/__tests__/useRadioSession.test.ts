@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { Mock } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useRadioSession } from '../useRadioSession';
 import type { RadioResult } from '@/types/radio';
-import { makeTrack, makeProviderDescriptor, makeCapabilities, makePlaybackProvider } from '@/test/fixtures';
+import { makeTrack, makeProviderDescriptor, makeCapabilities, makePlaybackProvider, makeRadioResult } from '@/test/fixtures';
 import type { MediaTrack } from '@/types/domain';
 import type { ProviderDescriptor } from '@/types/providers';
 import { createDeferredFn } from '@/test/asyncRace';
@@ -30,6 +31,8 @@ vi.mock('../playerLogicUtils', () => ({
 
 import { providerRegistry } from '@/providers/registry';
 import { queueStore } from '@/stores/queueStore';
+import type { RadioProgress, RadioSeed } from '@/types/radio';
+import type { ProviderId } from '@/types/domain';
 
 function makeTrackOps() {
   return {
@@ -45,10 +48,10 @@ function track(id: string, name: string, artists: string): MediaTrack {
 describe('useRadioSession', () => {
   let trackOps: ReturnType<typeof makeTrackOps>;
   let descriptor: ProviderDescriptor;
-  let mockStartRadio: ReturnType<typeof vi.fn>;
-  let mockStopRadioBase: ReturnType<typeof vi.fn>;
-  let mockOnProgress: ReturnType<typeof vi.fn>;
-  let mockSetAuthExpired: ReturnType<typeof vi.fn>;
+  let mockStartRadio: Mock<(seed: RadioSeed, catalogTracks: MediaTrack[]) => Promise<RadioResult | null>>;
+  let mockStopRadioBase: Mock<() => void>;
+  let mockOnProgress: Mock<(progress: RadioProgress | null) => void>;
+  let mockSetAuthExpired: Mock<(providerId: ProviderId | null) => void>;
   let seedTrack: MediaTrack;
 
   beforeEach(() => {
@@ -62,10 +65,10 @@ describe('useRadioSession', () => {
         listTracks: vi.fn().mockResolvedValue([]),
       },
     });
-    mockStartRadio = vi.fn();
-    mockStopRadioBase = vi.fn();
-    mockOnProgress = vi.fn();
-    mockSetAuthExpired = vi.fn();
+    mockStartRadio = vi.fn<(seed: RadioSeed, catalogTracks: MediaTrack[]) => Promise<RadioResult | null>>();
+    mockStopRadioBase = vi.fn<() => void>();
+    mockOnProgress = vi.fn<(progress: RadioProgress | null) => void>();
+    mockSetAuthExpired = vi.fn<(providerId: ProviderId | null) => void>();
     seedTrack = track('seed-1', 'Creep', 'Radiohead');
     queueStore.__resetForTests();
     queueStore.replaceQueue([seedTrack], { currentIndex: 0 });
@@ -126,10 +129,10 @@ describe('useRadioSession', () => {
       catalog: { providerId: 'spotify', listCollections: vi.fn(), listTracks: listTracksMock },
     });
 
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [track('g1', 'Karma Police', 'Radiohead')],
       unmatchedSuggestions: [],
-    });
+    }));
 
     const { result } = renderSession();
 
@@ -157,10 +160,10 @@ describe('useRadioSession', () => {
       catalog: { providerId: 'spotify', listCollections: vi.fn(), listTracks: listTracksMock },
     });
 
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [track('g1', 'Karma Police', 'Radiohead')],
       unmatchedSuggestions: [],
-    });
+    }));
 
     const { result } = renderSession();
 
@@ -179,10 +182,10 @@ describe('useRadioSession', () => {
 
   it('reports progress through all phases', async () => {
     // #given
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [track('g1', 'Karma Police', 'Radiohead')],
       unmatchedSuggestions: [],
-    });
+    }));
 
     const { result } = renderSession();
 
@@ -223,10 +226,10 @@ describe('useRadioSession', () => {
     });
     vi.mocked(providerRegistry.getAll).mockReturnValue([searchProvider]);
 
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [track('g1', 'Karma Police', 'Radiohead')],
       unmatchedSuggestions: [{ name: 'Fake Plastic Trees', artist: 'Radiohead', matchScore: 0.8 }],
-    });
+    }));
 
     const { result } = renderSession();
 
@@ -266,10 +269,10 @@ describe('useRadioSession', () => {
     });
     vi.mocked(providerRegistry.getAll).mockReturnValue([searchProvider]);
 
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [track('g1', 'Karma Police', 'Radiohead')],
       unmatchedSuggestions: [{ name: 'Fake Plastic Trees', artist: 'Radiohead', matchScore: 0.8 }],
-    });
+    }));
 
     const { result } = renderSession();
 
@@ -308,10 +311,10 @@ describe('useRadioSession', () => {
     });
     vi.mocked(providerRegistry.getAll).mockReturnValue([searchProvider]);
 
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [existingTrack],
       unmatchedSuggestions: [{ name: 'Karma Police', artist: 'Radiohead', matchScore: 0.7 }],
-    });
+    }));
 
     const { result } = renderSession();
 
@@ -376,10 +379,10 @@ describe('useRadioSession', () => {
     // #given
     queueStore.replaceQueue([track('other-id', 'Other Song', 'Other Artist')], { currentIndex: 0 });
 
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [track('g1', 'Karma Police', 'Radiohead')],
       unmatchedSuggestions: [],
-    });
+    }));
 
     const { result } = renderSession({ currentTrackIndex: 0 });
 
@@ -450,10 +453,10 @@ describe('useRadioSession', () => {
     });
     vi.mocked(providerRegistry.getAll).mockReturnValue([searchProvider]);
 
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [track('g1', 'Karma Police', 'Radiohead')],
       unmatchedSuggestions: [],
-    });
+    }));
 
     const { result } = renderSession();
 
@@ -577,10 +580,10 @@ describe('useRadioSession', () => {
     });
     vi.mocked(providerRegistry.getAll).mockReturnValue([nonSearchProvider]);
 
-    mockStartRadio.mockResolvedValue({
+    mockStartRadio.mockResolvedValue(makeRadioResult({
       queue: [track('g1', 'Karma Police', 'Radiohead')],
       unmatchedSuggestions: [{ name: 'Fake Plastic Trees', artist: 'Radiohead', matchScore: 0.8 }],
-    });
+    }));
 
     const { result } = renderSession();
 

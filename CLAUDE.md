@@ -8,6 +8,20 @@ This file provides guidance to Claude Code (claude.ai/code) and other AI assista
 
 Key capabilities: multi-provider auth/catalog/playback adapters, unified liked songs, cross-provider playback handoff, Last.fm-powered radio queue generation, background visualizers, album art flip menu, bottom bar, swipe gestures (queue drawer / full-screen library), keyboard shortcuts, IndexedDB caching, responsive layout.
 
+## Spotify data and AI tools
+
+Spotify's Developer Terms (section IV.4, in effect from 2027-01-07) forbid putting
+Spotify Content into AI tools. In any AI session on this repo:
+
+- Never paste, fetch, read or log real Spotify API responses, catalog data (track,
+  album, artist or playlist names), cover art, or a user's library into the session.
+  Work from the TypeScript types and ask the user to describe a response's shape.
+- Use synthetic data in tests and examples. `playwright/fixtures/data/spotify-snapshot.json`
+  holds MusicBrainz metadata, Cover Art Archive images and made-up ids; keep it that way.
+- Don't run `npm run snapshot:spotify` from an AI session: it captures a real library.
+- When checking live Spotify behaviour, have scripts print only status codes, counts
+  and opaque ids, never names or response bodies.
+
 ## Architecture docs
 
 Deep-dive references — load on demand:
@@ -47,6 +61,8 @@ Make the minimal change first, confirm it works visually, then iterate. Do not c
 
 Run `npm test` before `git push` and before creating any PR.
 
+Sub-PRs into a feature branch use **"Part of #EPIC"** in their body, not "Closes" — auto-close only fires when the final feature→main PR merges.
+
 ## Worktree Setup
 
 When creating or working in a git worktree:
@@ -58,44 +74,7 @@ cp ../.env.local .env.local
 
 Worktrees don't inherit `node_modules`. `.env.local` contains Spotify credentials needed for tests. Verify with `npm run test:run`.
 
-## Development Commands
-
-```bash
-npm run dev            # Start dev server
-npm run build          # Build for production
-npm run lint           # Lint
-npm run test           # Watch mode
-npm run test:run       # Run once
-npm run test:coverage  # Coverage
-npm run knip           # Unused files/exports/dependencies
-npm run audit:ci       # Fail on high/critical advisories
-npm run test:e2e       # Playwright specs
-npm run capture        # Visual capture (desktop + mobile)
-npm run snapshot:spotify   # Regenerate Spotify fixture snapshot
-npm run snapshot:dropbox   # Regenerate Dropbox fixture snapshot
-npm run deploy         # Deploy to production
-npm run deploy:preview # Deploy preview
-```
-
-## Source Layout
-
-```
-src/
-├── components/      # React components; key subdirs: ui/ (shadcn primitives), PlayerContent/, BottomBar/, PlaylistSelection/, QuickAccessPanel/, Settings/, controls/, visualizers/
-├── contexts/        # React context providers (TrackContext, ColorContext, etc.)
-├── providers/       # Multi-provider system; spotify/ and dropbox/ subdirs
-├── hooks/           # Custom hooks
-├── services/        # spotify/ (auth + API), spotifyPlayer.ts (lazy SDK + playback), cache/ (IndexedDB)
-├── stores/          # Module-level state stores (useSyncExternalStore): playbackStore (playback state + driving-provider resolver), queueStore (queue + shuffle)
-├── constants/       # playlist.ts, zenAnimation.ts, storage.ts
-├── utils/           # colorExtractor, sizingUtils, logCaughtError, etc.
-├── workers/         # imageProcessor.worker.ts
-├── types/           # domain.ts, providers.ts, radio.ts
-├── styles/          # theme.ts, ThemeProvider, shadcn-tokens.css, global styles
-└── lib/utils.ts
-```
-
-### Layering
+## Layering
 
 Bottom → top (each layer imports only from layers **below**):
 
@@ -112,10 +91,6 @@ Enforced with ESLint import zones; CI runs `npm run check:circular` (zero cycles
 
 - **Queue** — tracks scheduled to play next (reorder/remove in `QueueDrawer` / `QueueBottomSheet`; list UI in `QueueTrackList.tsx`).
 - **Playlist** — a library **collection** from a provider (Spotify playlist, Dropbox folder-as-album, Liked Songs, etc.), browsed via `LibraryRoute` and loaded through `useSpotifyPlaylistManager` / catalog APIs.
-
-## Tech Stack
-
-See README.md for the full tech stack. Build: ES2022, esbuild, manual chunks (vendor/radix/styled).
 
 ## Environment Configuration
 
@@ -240,42 +215,7 @@ then reads one length while playing from another.
 
 The mock provider (`src/providers/mock/`) serves catalog from `playwright/fixtures/data/spotify-snapshot.json` and `dropbox-snapshot.json` and plays bundled audio. Activate manually with `VITE_MOCK_PROVIDER=true npm run dev` or `?provider=mock` URL param.
 
-### Curating fixtures
-
-Vorbis Player's Playwright tests run against committed JSON snapshots of a real
-Spotify/Dropbox library. Because each user's library is different, you curate which
-playlists/albums get captured before generating the snapshot.
-
-1. **Enumerate** your library (read-only):
-   ```
-   npm run dev &
-   npm run snapshot:spotify -- --list
-   npm run snapshot:dropbox -- --list
-   ```
-   Each command logs you in interactively (Chromium pops up; log in once and press
-   Enter when ready) and prints a list of available playlists / albums / folders
-   with their IDs.
-
-2. **Edit `playwright/fixtures/data/snapshot.config.json`** to include the IDs and
-   folder paths you want to curate. Aim for a small, representative set — about
-   5–10 playlists, a few saved albums, and the most-played folders.
-
-3. **Generate the snapshot** (writes JSON + downloads art):
-   ```
-   npm run snapshot:spotify
-   npm run snapshot:dropbox
-   ```
-   Personal data is anonymized automatically (display name, owner names, profile
-   picture). Public catalog data (album/track/artist names, durations, ISRCs) is
-   preserved verbatim.
-
-4. **Review the diff** in `playwright/fixtures/data/*.json` and
-   `public/playwright-fixtures/art/` and commit. The PR review is the human gate
-   for any PII that slips past the automatic scrubber.
-
-Re-curate any time your library changes substantially. Re-running with the same
-`scripts/snapshot/seed.json` produces deterministic diffs (only changed content
-shows up).
+Curating or regenerating these fixtures: see the `curate-fixtures` skill.
 
 ### Fixture preconditions are enforced, not skipped
 
@@ -300,12 +240,6 @@ The command palette (`Cmd+K` / `Ctrl+K`, desktop-only) lives in `src/components/
 
 See `docs/troubleshooting.md` for layout, provider, and radio issues. Layout invariants are documented in `docs/architecture/layout.md`.
 
-## Command Instructions
-
-- `/commit` — Commit current changes, split into logical commits
-- `/doc` — Update README.md
-- `/comdoc` — Update README.md then commit
-
 ## OpenSpec
 
 Behavior specs for the app's durable capabilities live in `openspec/specs/` — one folder per capability (`provider-system`, `auth-system`, `playback-engine`, `queue-management`, …). The specs are **plain documentation** and are useful to anyone reading the code, regardless of toolchain.
@@ -320,41 +254,4 @@ Using opsx is **optional** — contributors not using Claude Code or Cursor can 
 
 ## Multi-Agent Team Workflows
 
-Pick the workflow by work shape. The pre-built squadkit profiles (`all-rounder`, `builder`, `qa`, `design`) are general-purpose; for vorbis-player epics use the project-specific shape below.
-
-| Work shape | Skill |
-|---|---|
-| Cross-cutting cleanup (naming, error handling, type hygiene) | `/simplify-scope <scope>` — single worktree, single PR |
-| Independent issues, no shared contract | `/swarm-plus <range>` — parallel workers + auto reviewer/fix pass |
-| Multi-issue epic with shared contracts | Execution crew (below) — stacked PRs into a feature branch |
-| Read-only blueprints for an issue batch | `/squadkit:spawn-team --profile discovery-3-role --brief <text\|@path>` — architect + explorer + designer post blueprint comments; no code, no PRs |
-
-### Preferred execution crew
-
-Architect + 2 builders + reviewer + tester. Spawn via:
-
-```
-/squadkit:spawn-team --profile builder --epic <slug>
-```
-
-Add `--with explorer` or `--with designer` only when an epic needs targeted code investigation or contract-shaping mid-flight; both idle most of the time and shouldn't be in the default crew.
-
-**Model assignments** (squadkit 0.6.0 defaults; deviations called out in retros under `.claude/retro-notes/`):
-
-| Role | Model | Notes |
-|---|---|---|
-| architect | `opus` | squadkit default — keeps full epic context across waves |
-| reviewer | `opus` | squadkit default — context scales with wave size, not single PR |
-| tester | `opus` ← override | squadkit default is `sonnet`; epic #1300 wave 1 retro showed sonnet runs out of context mid-rebase. Lead respawns tester on `opus` between waves |
-| builder-N | `sonnet` | squadkit default — per-issue execution is bounded |
-
-The harness rejects `[1m]` suffixes — rely on the team-lead's between-wave swap protocol to rotate in a fresh successor before context fills, rather than chasing a 1M variant.
-
-**Operating discipline** (each one regressed at least once in past epics — see retro notes):
-
-- Lead per-deliverable ack-gates dispatches. Never pipeline verify + commit + PR into a single round-trip.
-- Reviewer must return `accepted` before any sub-PR merges. No exceptions.
-- Sub-PRs into a feature branch use **"Part of #EPIC"** in their body, not "Closes" — auto-close only fires when the final feature→main PR merges.
-- Builders halt on follow-up corrections from the lead instead of racing to complete the original directive.
-
-**Retros**: run `/squadkit:agent-team-retro` when an epic wraps. Findings land as project-local role overrides under `.claude/agents/<role>.md` (overlay on top of the squadkit contract; project-local wins on conflict) or feed into `/speckit:catalog` as upstream squadkit issues.
+Picking a workflow, the squadkit execution crew, model assignments and crew discipline: see the `team-workflows` skill.

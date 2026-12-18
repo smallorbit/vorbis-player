@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import type { Mock } from 'vitest';
 import { renderHook } from '@testing-library/react';
 
 // The ended-detection heuristics (near-end threshold, paused-at-zero with
@@ -21,7 +22,7 @@ import { makeTrack } from '@/test/fixtures';
 import { AUTO_ADVANCE_DELAY_MS } from '@/constants/timing';
 
 describe('useAutoAdvance', () => {
-  let playTrack: ReturnType<typeof vi.fn>;
+  let playTrack: Mock<(index: number, skipOnError?: boolean) => void>;
   let emitTrackEnded: (() => void) | null;
   const tracks = [
     makeTrack({ id: 't1' }),
@@ -30,7 +31,7 @@ describe('useAutoAdvance', () => {
   ];
 
   beforeEach(() => {
-    playTrack = vi.fn();
+    playTrack = vi.fn<(index: number, skipOnError?: boolean) => void>();
     emitTrackEnded = null;
     vi.clearAllMocks();
     vi.useFakeTimers();

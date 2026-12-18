@@ -17,10 +17,6 @@ function makeClient(overrides: Partial<SpotifyApiClient> = {}): SpotifyApiClient
     listMySavedAlbums: vi.fn().mockResolvedValue([
       { album: { id: 'alb1', name: 'The Wall', artists: [{ name: 'Pink Floyd' }], total_tracks: 26 } },
     ]),
-    getRecentlyPlayed: vi.fn().mockResolvedValue([
-      { track: { id: 'tr1', name: 'Comfortably Numb', artists: [{ name: 'Pink Floyd' }] } },
-      { track: { id: 'tr2', name: 'Time', artists: [{ name: 'Pink Floyd' }] } },
-    ]),
     getLikedTracksCount: vi.fn().mockResolvedValue(314),
     ...overrides,
   };
@@ -77,17 +73,9 @@ describe('runListSpotify', () => {
     expect(albumLine).toContain('26 tracks');
   });
 
-  it('prints RECENTLY PLAYED section in original order (not sorted)', async () => {
+  it('does not print a recently played section (the app no longer requests that scope)', async () => {
     await runListSpotify(makeClient());
-    const recentLines = stdout.filter((l) => l.includes('track:'));
-    expect(recentLines[0]).toContain('Comfortably Numb');
-    expect(recentLines[1]).toContain('Time');
-  });
-
-  it('uses track: prefix on recently played IDs', async () => {
-    await runListSpotify(makeClient());
-    const recentLine = stdout.find((l) => l.includes('Comfortably Numb'));
-    expect(recentLine).toContain('track:tr1');
+    expect(stdout.some((l) => l.includes('RECENTLY PLAYED'))).toBe(false);
   });
 
   it('prints LIKED-TRACKS COUNT', async () => {

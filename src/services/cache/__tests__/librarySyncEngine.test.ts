@@ -29,6 +29,7 @@ import {
   getAllUserAlbums,
   getUserLibraryInterleaved,
   invalidateLikedSongsCaches,
+  spotifyAuth,
 } from '../../spotify';
 
 const mockGetPlaylistCount = vi.mocked(getPlaylistCount);
@@ -317,6 +318,139 @@ describe('SpotifyLibrarySyncEngine', () => {
       expect(mockInvalidateLikedSongsCaches).toHaveBeenCalled();
       const likedMeta = await cache.getMeta('likedSongs');
       expect(likedMeta!.totalCount).toBe(6);
+    });
+  });
+
+  describe('logout during a sync', () => {
+    const mockIsAuthenticated = vi.mocked(spotifyAuth.isAuthenticated);
+
+    afterEach(() => {
+      mockIsAuthenticated.mockImplementation(() => true);
+    });
+
+    it('does not write the results of an incremental sync that finishes after logout', async () => {
+      // #given — a warm cache, then the account signs out while playlists are fetched
+      await seedCacheMeta({ playlists: [makePlaylist('p1', 'Existing', 'snap1')], revisions: { p1: 'snap1' } });
+      mockGetPlaylistCount.mockResolvedValue(1);
+      mockGetAlbumCount.mockResolvedValue(0);
+      mockGetLikedSongsCount.mockResolvedValue(0);
+      await engine.start();
+      engine.stop();
+      await cache.clearProviderData('spotify');
+      await cache.removeMeta('playlists');
+      mockGetPlaylistCount.mockResolvedValue(2);
+      mockGetAllUserPlaylists.mockImplementation(async () => {
+        mockIsAuthenticated.mockImplementation(() => false);
+        return [makePlaylist('p1', 'Existing', 'snap1'), makePlaylist('p2', 'New', 'snap2')];
+      });
+
+      // #when
+      await engine.syncNow(true);
+
+      // #then
+      expect(await cache.getAllPlaylists()).toHaveLength(0);
+      expect(await cache.getMeta('playlists')).toBeUndefined();
+    });
+
+    it('does not write cold-start results that arrive after logout', async () => {
+      // #given — the library listing resolves after the account signs out
+      mockGetLikedSongsCount.mockResolvedValue(3);
+      mockGetUserLibraryInterleaved.mockImplementation(async (onPlaylists, onAlbums) => {
+        mockIsAuthenticated.mockImplementation(() => false);
+        onPlaylists([makePlaylist('p1')], true);
+        onAlbums([makeAlbum('a1')], true);
+      });
+
+      // #when
+      await engine.start();
+
+      // #then
+      expect(await cache.getAllPlaylists()).toHaveLength(0);
+      expect(await cache.getAllAlbums()).toHaveLength(0);
+      expect(await cache.getMeta('playlists')).toBeUndefined();
+      expect(await cache.getMeta('albums')).toBeUndefined();
+      expect(await cache.getMeta('likedSongs')).toBeUndefined();
+    });
+  });
+
+  describe('connectivity', () => {
+    function setOnline(isOnline: boolean): void {
+      vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(isOnline);
+      window.dispatchEvent(new Event(isOnline ? 'online' : 'offline'));
+    }
+
+    afterEach(() => {
+      setOnline(true);
+      vi.restoreAllMocks();
+    });
+
+    async function startWarmEngine(): Promise<void> {
+      await seedCacheMeta({ playlists: [makePlaylist('p1')], albums: [makeAlbum('a1')], likedCount: 5 });
+      mockGetPlaylistCount.mockResolvedValue(1);
+      mockGetAlbumCount.mockResolvedValue(1);
+      mockGetLikedSongsCount.mockResolvedValue(5);
+      await engine.start();
+      vi.clearAllMocks();
+    }
+
+    it('skips sync cycles while offline', async () => {
+      // #given
+      await startWarmEngine();
+      setOnline(false);
+
+      // #when
+      await engine.syncNow();
+
+      // #then
+      expect(mockGetPlaylistCount).not.toHaveBeenCalled();
+    });
+
+    it('syncs immediately when the connection comes back', async () => {
+      // #given
+      await startWarmEngine();
+      setOnline(false);
+
+      // #when
+      setOnline(true);
+
+      // #then
+      await vi.waitFor(() => expect(mockGetPlaylistCount).toHaveBeenCalled());
+    });
+
+    it('ignores a reconnect while the initial load is still running', async () => {
+      // #given — cold start whose full fetch has not resolved yet
+      mockGetPlaylistCount.mockResolvedValue(1);
+      mockGetAlbumCount.mockResolvedValue(1);
+      mockGetLikedSongsCount.mockResolvedValue(5);
+      let releaseLibrary: () => void = () => {};
+      const gate = new Promise<void>((resolve) => { releaseLibrary = resolve; });
+      mockGetUserLibraryInterleaved.mockImplementation(() => gate);
+      const started = engine.start();
+      await vi.waitFor(() => expect(mockGetUserLibraryInterleaved).toHaveBeenCalledTimes(1));
+      setOnline(false);
+
+      // #when
+      setOnline(true);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+
+      // #then
+      expect(mockGetPlaylistCount).not.toHaveBeenCalled();
+      releaseLibrary();
+      await started;
+    });
+
+    it('stops reacting to reconnects after stop()', async () => {
+      // #given
+      await startWarmEngine();
+      engine.stop();
+      setOnline(false);
+
+      // #when
+      setOnline(true);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+
+      // #then
+      expect(mockGetPlaylistCount).not.toHaveBeenCalled();
     });
   });
 

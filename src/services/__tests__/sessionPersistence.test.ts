@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { providerRegistry } from '@/services/providerRegistry';
 import {
   saveSession,
   loadSession,
@@ -10,7 +11,7 @@ import {
 import type { SessionSnapshot } from '../sessionPersistence';
 import type { PlaybackSelection } from '@/types/domain';
 import { createStorageMock } from '@/test/storageMock';
-import { makeTrack } from '@/test/fixtures';
+import { makeProviderDescriptor, makeTrack } from '@/test/fixtures';
 
 const localStorageMock = createStorageMock();
 
@@ -413,6 +414,50 @@ describe('sessionPersistence', () => {
 
       // #then
       expect(loadSession()).toBeNull();
+    });
+  });
+
+  describe('saveSession while a provider is signed out', () => {
+    let spotify = makeProviderDescriptor();
+
+    beforeEach(() => {
+      spotify = makeProviderDescriptor();
+      vi.spyOn(providerRegistry, 'getAll').mockReturnValue([spotify]);
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it('does not write a session that holds the signed-out provider', () => {
+      // #given / #when
+      saveSession({ ...baseSnapshot, queueTracks: [makeTrack({ id: 's1', provider: 'spotify' })] });
+
+      // #then
+      expect(loadSession()).toBeNull();
+    });
+
+    it('writes a session once that provider has signed back in', () => {
+      // #given
+      vi.mocked(spotify.auth.isAuthenticated).mockReturnValue(true);
+
+      // #when
+      saveSession(baseSnapshot);
+
+      // #then
+      expect(loadSession()?.collectionName).toBe('Test Album');
+    });
+
+    it('writes a session that holds only other providers', () => {
+      // #given / #when
+      saveSession({
+        ...baseSnapshot,
+        selection: { type: 'collection', ref: { provider: 'dropbox', kind: 'folder', id: '/music' }, name: 'Music' },
+        queueTracks: [makeTrack({ id: 'd1', provider: 'dropbox' })],
+      });
+
+      // #then
+      expect(loadSession()).not.toBeNull();
     });
   });
 });

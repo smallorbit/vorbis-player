@@ -149,6 +149,16 @@ playlists/albums get captured before generating the snapshot.
    `public/playwright-fixtures/art/` and commit. The PR review is the human gate
    for any PII that slips past the automatic scrubber.
 
+> **Spotify fixtures:** the committed Spotify snapshot doesn't use Spotify's
+> catalog. Album, track and artist names, lengths and ISRCs come from
+> [MusicBrainz](https://musicbrainz.org), and cover images from the
+> [Cover Art Archive](https://coverartarchive.org). Each image's MusicBrainz
+> source is listed in `playwright/fixtures/data/cover-art-sources.json`, and
+> each track carries its `musicbrainzRecordingId`. Track and album ids are
+> made up (`track001`, `album01`). `npm run snapshot:spotify`
+> downloads Spotify's metadata and artwork again, so don't commit its output:
+> Spotify's Developer Terms don't allow keeping copies (#1823).
+
 Re-curate any time your library changes substantially. Re-running with the same
 `scripts/snapshot/seed.json` produces deterministic diffs (only changed content
 shows up).
@@ -159,4 +169,6 @@ React 18 · TypeScript 5 · Vite 6 · styled-components · Tailwind CSS · shadc
 
 ## License
 
-MIT
+Vorbis Player's own code is released under the [MIT License](./LICENSE).
+
+The license does not cover Spotify's platform, SDKs, content or marks. Spotify content (including album art and metadata) remains Spotify's and its licensors'. If you run Vorbis Player with Spotify, you register your own Spotify app and agree to the [Spotify Developer Terms](https://developer.spotify.com/terms) and [Developer Policy](https://developer.spotify.com/policy) yourself, and you and your users may not modify or create derivative works based on the Spotify Platform, Spotify Service or Spotify Content.

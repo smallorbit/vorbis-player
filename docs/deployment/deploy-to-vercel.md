@@ -14,11 +14,13 @@ env var, `npm run deploy`, and staging PR deploys), see
 
 ## Step 1: Prepare Your Spotify App
 
+Your deployment uses your own Spotify app on Spotify's **Personal** tier: it is for non-commercial use by you and up to 5 users you add in the Developer Dashboard. See [Spotify Setup](../providers/spotify-setup.md#how-spotify-access-works) before you deploy.
+
 1. Go to [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
 2. Click "Create App"
 3. Fill in the details:
    - **App Name**: Vorbis Player (or your preferred name)
-   - **App Description**: Modern Spotify music player
+   - **App Description**: Personal music player
    - **Website**: Your Vercel URL (you'll update this after deployment)
    - **Redirect URI**: `https://your-app-name.vercel.app/auth/spotify/callback`
    - **Which API/SDKs are you planning to use?**: Web Playback SDK

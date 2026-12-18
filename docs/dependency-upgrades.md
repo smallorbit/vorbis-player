@@ -31,12 +31,11 @@ Tailwind 4, ESLint 10, and TypeScript 7 are also multiple majors behind (F94). T
 ### Security advisories
 
 - **High / critical:** CI fails (`npm run audit:ci` via [`audit-ci.jsonc`](../audit-ci.jsonc)). Fix with routine `npm update` when the fix stays on the same major. If the advisory requires a **breaking** major (common for Vitest today), track it in RFC 0002 — do not `npm audit fix --force` on `main`.
-- **Temporary allowlist:** When a high advisory affects **dev-only** transitive deps and no same-major fix is published yet, allowlist the GHSA in `audit-ci.jsonc` with a removal note (see GHSA-vfj7-8cjw-p6xm / braces pending 3.0.4).
+- **Temporary allowlist:** When a high advisory affects **dev-only** transitive deps and no same-major fix is published yet, allowlist the GHSA in `audit-ci.jsonc` with a removal note.
+- **Registry sources only:** every `resolved` URL in `package-lock.json` must point at `https://registry.npmjs.org/`. Never pin a dependency to a git fork to dodge an advisory; allowlist it instead. (#1800 resolved `braces` from a personal fork; #1819 reverted it.)
 - **Moderate / low:** Document in the RFC or issue; acceptable until the coordinated upgrade lands unless exploitability is proven in our usage.
 
-As of WS10 close, remaining audit noise is **moderate** Vitest/`@vitest/mocker` ([GHSA-82fw-gwwq-j7x9](https://github.com/advisories/GHSA-82fw-gwwq-j7x9)); dev/test only, not production runtime.
-
-Allowlisted until RFC 0002 lands Vitest 5: the two **critical** tinypool advisories ([GHSA-5gmw-xhrv-c9v3](https://github.com/advisories/GHSA-5gmw-xhrv-c9v3), [GHSA-85c8-ppgw-ccpr](https://github.com/advisories/GHSA-85c8-ppgw-ccpr)). Vitest 3 pins tinypool `^1.1.1` and the fix is only in tinypool 2.1.2+, which Vitest 5 pulls in. Test-runner only, never in the production bundle. Remove the allowlist entries in the same PR that bumps Vitest.
+As of #1819 (Vitest 4.1.12), the `audit-ci.jsonc` allowlist is **empty**: [GHSA-82fw-gwwq-j7x9](https://github.com/advisories/GHSA-82fw-gwwq-j7x9) (raised to critical) is fixed by Vitest ≥ 4.1.11, and Vitest 4 no longer pulls in `tinypool`, which retired the two tinypool allowlist entries.
 
 ## Adding or removing packages
 

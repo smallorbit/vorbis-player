@@ -10,6 +10,7 @@ import type { useRecentlyPlayedCollections } from '@/hooks/useRecentlyPlayedColl
 import type { usePinnedItems } from '@/hooks/usePinnedItems';
 import type { usePlayerSizing } from '@/hooks/usePlayerSizing';
 import type { useUnifiedLikedTracks } from '@/hooks/useUnifiedLikedTracks';
+import type { RadioResult } from '@/types/radio';
 import { vi } from 'vitest';
 
 export function makeTrack(overrides: Partial<MediaTrack> = {}): MediaTrack {
@@ -254,6 +255,17 @@ export function makeUnifiedLikedResult(
     isLoading: false,
     refresh: vi.fn(),
     isUnifiedLikedActive: false,
+    ...overrides,
+  };
+}
+
+/** A complete RadioResult with neutral defaults; override only what a test asserts on. */
+export function makeRadioResult(overrides?: Partial<RadioResult>): RadioResult {
+  return {
+    queue: [],
+    seedDescription: 'Similar to Test Artist - Test Track',
+    matchStats: { lastfmCandidates: 0, matched: 0, byMbid: 0, byName: 0 },
+    unmatchedSuggestions: [],
     ...overrides,
   };
 }

@@ -82,7 +82,7 @@ describe('AlbumArt', () => {
       const trackB = makeTrack({ id: 'b', image: 'http://example.com/b.jpg' });
 
       let imgAOnload: (() => void) | null = null;
-      vi.spyOn(window, 'Image').mockImplementation(() => {
+      vi.spyOn(window, 'Image').mockImplementation(function () {
         const img = { crossOrigin: '', src: '', onerror: null as (() => void) | null };
         Object.defineProperty(img, 'onload', {
           set(fn: (() => void) | null) { imgAOnload = fn; },
@@ -142,7 +142,7 @@ describe('AlbumArt', () => {
       const trackB = makeTrack({ id: 'b', image: 'http://example.com/b.jpg' });
 
       const loadHandlers: Array<() => void> = [];
-      vi.spyOn(window, 'Image').mockImplementation(() => {
+      vi.spyOn(window, 'Image').mockImplementation(function () {
         let handler: (() => void) | null = null;
         const img = { crossOrigin: '', src: '', onerror: null as (() => void) | null };
         Object.defineProperty(img, 'onload', {
@@ -197,7 +197,7 @@ describe('AlbumArt', () => {
       const trackB = makeTrack({ id: 'b' });
 
       let imgOnload: (() => void) | null = null;
-      vi.spyOn(window, 'Image').mockImplementation(() => {
+      vi.spyOn(window, 'Image').mockImplementation(function () {
         const img = { crossOrigin: '', src: '', onerror: null as (() => void) | null };
         Object.defineProperty(img, 'onload', {
           set(fn: (() => void) | null) { imgOnload = fn; },

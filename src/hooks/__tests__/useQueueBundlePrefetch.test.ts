@@ -2,6 +2,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { useQueueBundlePrefetch } from '../useQueueBundlePrefetch';
 
+// These tests assert scheduling only. Stub the prefetched bundles so the
+// dynamic imports settle at once instead of outliving the test environment.
+vi.mock('@/components/QueueDrawer', () => ({}));
+vi.mock('@/components/QueueBottomSheet', () => ({}));
+
 describe('useQueueBundlePrefetch', () => {
   let ricMock: ReturnType<typeof vi.fn>;
 

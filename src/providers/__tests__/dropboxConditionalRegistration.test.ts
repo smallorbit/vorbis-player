@@ -12,15 +12,15 @@ describe('dropboxProvider conditional registration', () => {
 
   async function importProviderWithMocks() {
     vi.doMock('@/providers/dropbox/dropboxAuthAdapter', () => ({
-      DropboxAuthAdapter: vi.fn().mockImplementation(() => ({
+      DropboxAuthAdapter: vi.fn().mockImplementation(function () { return {
         isAuthenticated: vi.fn().mockReturnValue(false),
-      })),
+      }; }),
     }));
     vi.doMock('@/providers/dropbox/dropboxCatalogAdapter', () => ({
-      DropboxCatalogAdapter: vi.fn().mockImplementation(() => ({})),
+      DropboxCatalogAdapter: vi.fn().mockImplementation(function () { return {}; }),
     }));
     vi.doMock('@/providers/dropbox/dropboxPlaybackAdapter', () => ({
-      DropboxPlaybackAdapter: vi.fn().mockImplementation(() => ({})),
+      DropboxPlaybackAdapter: vi.fn().mockImplementation(function () { return {}; }),
     }));
     vi.doMock('@/providers/dropbox/dropboxLikesSync', () => ({
       initLikesSync: vi.fn(),

@@ -7,11 +7,11 @@ import type { PlaybackProvider } from '@/types/providers';
 import type { ProviderId, MediaTrack, PlaybackState, CollectionRef } from '@/types/domain';
 import { spotifyPlayer, waitForSpotifyReady } from '@/services/spotifyPlayer';
 import { spotifyAuth } from '@/services/spotify';
-import { spotifyApiRequest, SpotifyApiError } from '@/services/spotify/api';
+import { spotifyApiRequest, SpotifyApiError, SpotifyQuotaExceededError } from '@/services/spotify/api';
 import { SPOTIFY_MAX_RETRIES, SPOTIFY_BASE_BACKOFF_MS } from '@/constants/spotify';
 import { SPOTIFY_DEVICE_ACTIVATE_RETRIES, SPOTIFY_DEVICE_ACTIVATE_DELAY_MS } from '@/constants/timing';
 import { SESSION_EXPIRED_EVENT, onAppEvent } from '@/constants/events';
-import { AuthExpiredError, UnavailableTrackError } from '@/providers/errors';
+import { AuthExpiredError, QuotaExceededError, UnavailableTrackError } from '@/providers/errors';
 import { spotifyQueueSync } from './spotifyQueueSync';
 import { logSpotify, logArtRace } from '@/lib/debugLog';
 
@@ -93,6 +93,17 @@ export class SpotifyPlaybackAdapter implements PlaybackProvider {
   }
 
   async playTrack(track: MediaTrack, options?: { positionMs?: number }): Promise<void> {
+    try {
+      await this.startTrack(track, options);
+    } catch (error) {
+      if (error instanceof SpotifyQuotaExceededError) {
+        throw new QuotaExceededError('spotify', error.retryAt);
+      }
+      throw error;
+    }
+  }
+
+  private async startTrack(track: MediaTrack, options?: { positionMs?: number }): Promise<void> {
     const uri = track.playbackRef.ref;
     const startPositionMs = options?.positionMs;
 
@@ -141,6 +152,10 @@ export class SpotifyPlaybackAdapter implements PlaybackProvider {
       }
       if (error instanceof SpotifyApiError && error.status === 401) {
         throw new AuthExpiredError('spotify');
+      }
+      // Spotify asks apps not to retry automatically when the quota is used up.
+      if (error instanceof SpotifyQuotaExceededError) {
+        throw error;
       }
 
       const message = error instanceof Error ? error.message : String(error);

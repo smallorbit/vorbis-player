@@ -50,7 +50,7 @@ const mockAudio: {
   removeEventListener: vi.fn(),
 };
 
-vi.stubGlobal('Audio', vi.fn(() => mockAudio) as unknown as typeof Audio);
+vi.stubGlobal('Audio', vi.fn(function () { return mockAudio; }) as unknown as typeof Audio);
 vi.stubGlobal('HTMLMediaElement', { HAVE_METADATA: 1 } as unknown as typeof HTMLMediaElement);
 
 // Mock ID3 parser
