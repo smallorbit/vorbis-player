@@ -1827,7 +1827,9 @@
       "durationMs": 287693,
       "id": "track065",
       "image": {
-        "url": "/playwright-fixtures/art/96fb131099e441db.jpg"
+        "height": 1600,
+        "url": "/playwright-fixtures/art/96fb131099e441db.jpg",
+        "width": 1600
       },
       "isrc": "USQX92405785",
       "name": "Noid",
@@ -1850,7 +1852,9 @@
       "durationMs": 428773,
       "id": "track066",
       "image": {
-        "url": "/playwright-fixtures/art/0386a10446e1b5f7.jpg"
+        "height": 1600,
+        "url": "/playwright-fixtures/art/0386a10446e1b5f7.jpg",
+        "width": 1600
       },
       "isrc": "GBBPW1200150",
       "name": "Sun in Your Eyes",
@@ -1873,7 +1877,9 @@
       "durationMs": 137141,
       "id": "track067",
       "image": {
-        "url": "/playwright-fixtures/art/1d6ba3d3cdbd3a2d.jpg"
+        "height": 1200,
+        "url": "/playwright-fixtures/art/1d6ba3d3cdbd3a2d.jpg",
+        "width": 1200
       },
       "isrc": "USJ5G1815007",
       "name": "Me and My Husband",
@@ -1896,7 +1902,9 @@
       "durationMs": 274706,
       "id": "track068",
       "image": {
-        "url": "/playwright-fixtures/art/37c6c8be9bf6d1eb.jpg"
+        "height": 1425,
+        "url": "/playwright-fixtures/art/37c6c8be9bf6d1eb.jpg",
+        "width": 1425
       },
       "isrc": "GBAYE0001587",
       "name": "Life in a Glasshouse",
@@ -1919,7 +1927,9 @@
       "durationMs": 158642,
       "id": "track069",
       "image": {
-        "url": "/playwright-fixtures/art/0c7bc2749020182c.jpg"
+        "height": 1600,
+        "url": "/playwright-fixtures/art/0c7bc2749020182c.jpg",
+        "width": 1600
       },
       "name": "Pieces of a Dream",
       "ref": "spotify:track:track069",
@@ -1941,7 +1951,9 @@
       "durationMs": 100000,
       "id": "track070",
       "image": {
-        "url": "/playwright-fixtures/art/2979ae2ef3be1ff7.jpg"
+        "height": 1600,
+        "url": "/playwright-fixtures/art/2979ae2ef3be1ff7.jpg",
+        "width": 1600
       },
       "isrc": "SE5AJ1900771",
       "name": "Birdbath",
@@ -1964,7 +1976,9 @@
       "durationMs": 128450,
       "id": "track071",
       "image": {
-        "url": "/playwright-fixtures/art/0ebf84bb11a5da56.jpg"
+        "height": 1600,
+        "url": "/playwright-fixtures/art/0ebf84bb11a5da56.jpg",
+        "width": 1600
       },
       "isrc": "QZHN81940404",
       "name": "Cemetery",
